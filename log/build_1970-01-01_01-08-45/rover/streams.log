@@ -1,0 +1,25 @@
+[2.365s] Invoking command in '/home/jetson/mecanum-ugv-slam-nav2/ros2_ws/src/rover': AMENT_PREFIX_PATH=/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros:/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry CMAKE_PREFIX_PATH=/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros:/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/jetson/mecanum-ugv-slam-nav2/build/rover/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/python3.12/site-packages: /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/rover build --build-base /home/jetson/mecanum-ugv-slam-nav2/build/rover/build install --record /home/jetson/mecanum-ugv-slam-nav2/build/rover/install.log --install-scripts $base/lib/rover --single-version-externally-managed install_data
+[3.113s] running egg_info
+[3.141s] writing ../../../build/rover/rover.egg-info/PKG-INFO
+[3.141s] writing dependency_links to ../../../build/rover/rover.egg-info/dependency_links.txt
+[3.142s] writing entry points to ../../../build/rover/rover.egg-info/entry_points.txt
+[3.142s] writing requirements to ../../../build/rover/rover.egg-info/requires.txt
+[3.142s] writing top-level names to ../../../build/rover/rover.egg-info/top_level.txt
+[3.211s] reading manifest file '../../../build/rover/rover.egg-info/SOURCES.txt'
+[3.215s] writing manifest file '../../../build/rover/rover.egg-info/SOURCES.txt'
+[3.215s] running build
+[3.215s] running build_py
+[3.216s] running install
+[3.230s] running install_lib
+[3.264s] running install_data
+[3.269s] running install_egg_info
+[3.305s] removing '/home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/python3.12/site-packages/rover-0.0.0-py3.12.egg-info' (and everything under it)
+[3.305s] Copying ../../../build/rover/rover.egg-info to /home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/python3.12/site-packages/rover-0.0.0-py3.12.egg-info
+[3.307s] running install_scripts
+[3.583s] Installing frontier_explorer script to /home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/rover
+[3.584s] Installing motor_driver_mecanum script to /home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/rover
+[3.584s] Installing teleop_joystick script to /home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/rover
+[3.585s] Installing teleop_keyboard script to /home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/rover
+[3.585s] Installing twist_stamper script to /home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/rover
+[3.586s] writing list of installed files to '/home/jetson/mecanum-ugv-slam-nav2/build/rover/install.log'
+[3.676s] Invoked command in '/home/jetson/mecanum-ugv-slam-nav2/ros2_ws/src/rover' returned '0': AMENT_PREFIX_PATH=/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros:/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry CMAKE_PREFIX_PATH=/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros:/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/jetson/mecanum-ugv-slam-nav2/build/rover/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/python3.12/site-packages: /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/rover build --build-base /home/jetson/mecanum-ugv-slam-nav2/build/rover/build install --record /home/jetson/mecanum-ugv-slam-nav2/build/rover/install.log --install-scripts $base/lib/rover --single-version-externally-managed install_data

@@ -1,0 +1,37 @@
+[0.020s] Invoking command in '/home/jetson/mecanum-ugv-slam-nav2/build/rf2o_laser_odometry': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/jetson/mecanum-ugv-slam-nav2/build/rf2o_laser_odometry -- -j6 -l6
+[0.066s] gmake: Warning: File 'Makefile' has modification time 1796749155 s in the future
+[0.145s] gmake[1]: Warning: File 'CMakeFiles/Makefile2' has modification time 1796749155 s in the future
+[0.154s] gmake[2]: Warning: File 'CMakeFiles/rf2o_laser_odometry.dir/flags.make' has modification time 1796741810 s in the future
+[0.156s] gmake[2]: Warning: File 'CMakeFiles/rf2o_laser_odometry_node.dir/flags.make' has modification time 1796741810 s in the future
+[0.175s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[0.175s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[0.180s] gmake[2]: Warning: File 'CMakeFiles/rf2o_laser_odometry.dir/flags.make' has modification time 1796741810 s in the future
+[0.186s] gmake[2]: Warning: File 'CMakeFiles/rf2o_laser_odometry_node.dir/flags.make' has modification time 1796741810 s in the future
+[0.208s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[0.209s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[0.223s] [ 80%] Built target rf2o_laser_odometry
+[0.224s] [100%] Built target rf2o_laser_odometry_node
+[0.226s] gmake[1]: warning:  Clock skew detected.  Your build may be incomplete.
+[0.240s] gmake: warning:  Clock skew detected.  Your build may be incomplete.
+[0.245s] Invoked command in '/home/jetson/mecanum-ugv-slam-nav2/build/rf2o_laser_odometry' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/jetson/mecanum-ugv-slam-nav2/build/rf2o_laser_odometry -- -j6 -l6
+[0.267s] Invoking command in '/home/jetson/mecanum-ugv-slam-nav2/build/rf2o_laser_odometry': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/jetson/mecanum-ugv-slam-nav2/build/rf2o_laser_odometry
+[0.282s] -- Install configuration: ""
+[0.283s] -- Execute custom install script
+[0.284s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/lib/rf2o_laser_odometry/rf2o_laser_odometry_node
+[0.286s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/launch/rf2o_laser_odometry.launch.py
+[0.287s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/ament_index/resource_index/package_run_dependencies/rf2o_laser_odometry
+[0.288s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/ament_index/resource_index/parent_prefix_path/rf2o_laser_odometry
+[0.289s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/environment/ament_prefix_path.sh
+[0.289s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/environment/ament_prefix_path.dsv
+[0.290s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/environment/path.sh
+[0.290s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/environment/path.dsv
+[0.291s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/local_setup.bash
+[0.291s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/local_setup.sh
+[0.292s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/local_setup.zsh
+[0.292s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/local_setup.dsv
+[0.293s] -- Symlinking: /home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.dsv
+[0.311s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/ament_index/resource_index/packages/rf2o_laser_odometry
+[0.311s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/cmake/rf2o_laser_odometryConfig.cmake
+[0.311s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/cmake/rf2o_laser_odometryConfig-version.cmake
+[0.312s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.xml
+[0.317s] Invoked command in '/home/jetson/mecanum-ugv-slam-nav2/build/rf2o_laser_odometry' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/jetson/mecanum-ugv-slam-nav2/build/rf2o_laser_odometry

@@ -1,0 +1,324 @@
+[0.303s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build']
+[0.303s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=6, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0xffff9a5f49e0>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0xffff9a5f46e0>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0xffff9a5f46e0>>, mixin_verb=('build',))
+[0.655s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.655s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.655s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.655s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.655s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.655s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.656s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/jetson/mecanum-ugv-slam-nav2'
+[0.656s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.656s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.656s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.656s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.656s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.657s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.657s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.657s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.657s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.720s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.720s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.720s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.720s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.720s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.720s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.721s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.721s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.721s] Level 1:colcon.colcon_core.package_identification:_identify(firmware) by extensions ['ignore', 'ignore_ament_install']
+[0.721s] Level 1:colcon.colcon_core.package_identification:_identify(firmware) by extension 'ignore'
+[0.721s] Level 1:colcon.colcon_core.package_identification:_identify(firmware) by extension 'ignore_ament_install'
+[0.722s] Level 1:colcon.colcon_core.package_identification:_identify(firmware) by extensions ['colcon_pkg']
+[0.722s] Level 1:colcon.colcon_core.package_identification:_identify(firmware) by extension 'colcon_pkg'
+[0.722s] Level 1:colcon.colcon_core.package_identification:_identify(firmware) by extensions ['colcon_meta']
+[0.722s] Level 1:colcon.colcon_core.package_identification:_identify(firmware) by extension 'colcon_meta'
+[0.722s] Level 1:colcon.colcon_core.package_identification:_identify(firmware) by extensions ['ros']
+[0.722s] Level 1:colcon.colcon_core.package_identification:_identify(firmware) by extension 'ros'
+[0.722s] Level 1:colcon.colcon_core.package_identification:_identify(firmware) by extensions ['cmake', 'python']
+[0.722s] Level 1:colcon.colcon_core.package_identification:_identify(firmware) by extension 'cmake'
+[0.723s] Level 1:colcon.colcon_core.package_identification:_identify(firmware) by extension 'python'
+[0.723s] Level 1:colcon.colcon_core.package_identification:_identify(firmware) by extensions ['python_setup_py']
+[0.723s] Level 1:colcon.colcon_core.package_identification:_identify(firmware) by extension 'python_setup_py'
+[0.723s] Level 1:colcon.colcon_core.package_identification:_identify(firmware/uno_motor_controller) by extensions ['ignore', 'ignore_ament_install']
+[0.723s] Level 1:colcon.colcon_core.package_identification:_identify(firmware/uno_motor_controller) by extension 'ignore'
+[0.723s] Level 1:colcon.colcon_core.package_identification:_identify(firmware/uno_motor_controller) by extension 'ignore_ament_install'
+[0.723s] Level 1:colcon.colcon_core.package_identification:_identify(firmware/uno_motor_controller) by extensions ['colcon_pkg']
+[0.724s] Level 1:colcon.colcon_core.package_identification:_identify(firmware/uno_motor_controller) by extension 'colcon_pkg'
+[0.724s] Level 1:colcon.colcon_core.package_identification:_identify(firmware/uno_motor_controller) by extensions ['colcon_meta']
+[0.724s] Level 1:colcon.colcon_core.package_identification:_identify(firmware/uno_motor_controller) by extension 'colcon_meta'
+[0.724s] Level 1:colcon.colcon_core.package_identification:_identify(firmware/uno_motor_controller) by extensions ['ros']
+[0.724s] Level 1:colcon.colcon_core.package_identification:_identify(firmware/uno_motor_controller) by extension 'ros'
+[0.724s] Level 1:colcon.colcon_core.package_identification:_identify(firmware/uno_motor_controller) by extensions ['cmake', 'python']
+[0.724s] Level 1:colcon.colcon_core.package_identification:_identify(firmware/uno_motor_controller) by extension 'cmake'
+[0.724s] Level 1:colcon.colcon_core.package_identification:_identify(firmware/uno_motor_controller) by extension 'python'
+[0.724s] Level 1:colcon.colcon_core.package_identification:_identify(firmware/uno_motor_controller) by extensions ['python_setup_py']
+[0.724s] Level 1:colcon.colcon_core.package_identification:_identify(firmware/uno_motor_controller) by extension 'python_setup_py'
+[0.725s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.725s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.725s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.725s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.725s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.725s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.726s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws) by extensions ['ignore', 'ignore_ament_install']
+[0.726s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws) by extension 'ignore'
+[0.726s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws) by extension 'ignore_ament_install'
+[0.726s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws) by extensions ['colcon_pkg']
+[0.726s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws) by extension 'colcon_pkg'
+[0.726s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws) by extensions ['colcon_meta']
+[0.726s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws) by extension 'colcon_meta'
+[0.726s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws) by extensions ['ros']
+[0.726s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws) by extension 'ros'
+[0.727s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws) by extensions ['cmake', 'python']
+[0.727s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws) by extension 'cmake'
+[0.727s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws) by extension 'python'
+[0.727s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws) by extensions ['python_setup_py']
+[0.727s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws) by extension 'python_setup_py'
+[0.728s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/build) by extensions ['ignore', 'ignore_ament_install']
+[0.728s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/build) by extension 'ignore'
+[0.728s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/build) ignored
+[0.729s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/install) by extensions ['ignore', 'ignore_ament_install']
+[0.729s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/install) by extension 'ignore'
+[0.729s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/install) ignored
+[0.729s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/log) by extensions ['ignore', 'ignore_ament_install']
+[0.730s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/log) by extension 'ignore'
+[0.730s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/log) ignored
+[0.730s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extensions ['ignore', 'ignore_ament_install']
+[0.730s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extension 'ignore'
+[0.730s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extension 'ignore_ament_install'
+[0.730s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extensions ['colcon_pkg']
+[0.731s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extension 'colcon_pkg'
+[0.731s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extensions ['colcon_meta']
+[0.731s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extension 'colcon_meta'
+[0.731s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extensions ['ros']
+[0.731s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extension 'ros'
+[0.731s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extensions ['cmake', 'python']
+[0.731s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extension 'cmake'
+[0.731s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extension 'python'
+[0.731s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extensions ['python_setup_py']
+[0.731s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extension 'python_setup_py'
+[0.732s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rf2o_laser_odometry) by extensions ['ignore', 'ignore_ament_install']
+[0.732s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rf2o_laser_odometry) by extension 'ignore'
+[0.732s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rf2o_laser_odometry) by extension 'ignore_ament_install'
+[0.732s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rf2o_laser_odometry) by extensions ['colcon_pkg']
+[0.732s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rf2o_laser_odometry) by extension 'colcon_pkg'
+[0.732s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rf2o_laser_odometry) by extensions ['colcon_meta']
+[0.732s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rf2o_laser_odometry) by extension 'colcon_meta'
+[0.732s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rf2o_laser_odometry) by extensions ['ros']
+[0.733s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rf2o_laser_odometry) by extension 'ros'
+[0.739s] DEBUG:colcon.colcon_core.package_identification:Package 'ros2_ws/src/rf2o_laser_odometry' with type 'ros.ament_cmake' and name 'rf2o_laser_odometry'
+[0.740s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rover) by extensions ['ignore', 'ignore_ament_install']
+[0.740s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rover) by extension 'ignore'
+[0.740s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rover) by extension 'ignore_ament_install'
+[0.740s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rover) by extensions ['colcon_pkg']
+[0.740s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rover) by extension 'colcon_pkg'
+[0.740s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rover) by extensions ['colcon_meta']
+[0.740s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rover) by extension 'colcon_meta'
+[0.741s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rover) by extensions ['ros']
+[0.741s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rover) by extension 'ros'
+[0.744s] DEBUG:colcon.colcon_core.package_identification:Package 'ros2_ws/src/rover' with type 'ros.ament_python' and name 'rover'
+[0.745s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rplidar_ros) by extensions ['ignore', 'ignore_ament_install']
+[0.745s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rplidar_ros) by extension 'ignore'
+[0.745s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rplidar_ros) by extension 'ignore_ament_install'
+[0.745s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rplidar_ros) by extensions ['colcon_pkg']
+[0.745s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rplidar_ros) by extension 'colcon_pkg'
+[0.745s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rplidar_ros) by extensions ['colcon_meta']
+[0.745s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rplidar_ros) by extension 'colcon_meta'
+[0.746s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rplidar_ros) by extensions ['ros']
+[0.746s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/rplidar_ros) by extension 'ros'
+[0.747s] DEBUG:colcon.colcon_core.package_identification:Package 'ros2_ws/src/rplidar_ros' with type 'ros.ament_cmake' and name 'rplidar_ros'
+[0.747s] Level 1:colcon.colcon_core.package_identification:_identify(tools) by extensions ['ignore', 'ignore_ament_install']
+[0.747s] Level 1:colcon.colcon_core.package_identification:_identify(tools) by extension 'ignore'
+[0.747s] Level 1:colcon.colcon_core.package_identification:_identify(tools) by extension 'ignore_ament_install'
+[0.748s] Level 1:colcon.colcon_core.package_identification:_identify(tools) by extensions ['colcon_pkg']
+[0.748s] Level 1:colcon.colcon_core.package_identification:_identify(tools) by extension 'colcon_pkg'
+[0.748s] Level 1:colcon.colcon_core.package_identification:_identify(tools) by extensions ['colcon_meta']
+[0.748s] Level 1:colcon.colcon_core.package_identification:_identify(tools) by extension 'colcon_meta'
+[0.748s] Level 1:colcon.colcon_core.package_identification:_identify(tools) by extensions ['ros']
+[0.748s] Level 1:colcon.colcon_core.package_identification:_identify(tools) by extension 'ros'
+[0.748s] Level 1:colcon.colcon_core.package_identification:_identify(tools) by extensions ['cmake', 'python']
+[0.748s] Level 1:colcon.colcon_core.package_identification:_identify(tools) by extension 'cmake'
+[0.748s] Level 1:colcon.colcon_core.package_identification:_identify(tools) by extension 'python'
+[0.749s] Level 1:colcon.colcon_core.package_identification:_identify(tools) by extensions ['python_setup_py']
+[0.749s] Level 1:colcon.colcon_core.package_identification:_identify(tools) by extension 'python_setup_py'
+[0.749s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.749s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.749s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.749s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.749s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.797s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.797s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.802s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 3 installed packages in /home/jetson/mecanum-ugv-slam-nav2/install
+[0.806s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 315 installed packages in /opt/ros/jazzy
+[0.807s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.908s] Level 5:colcon.colcon_core.verb:set package 'rf2o_laser_odometry' build argument 'cmake_args' from command line to 'None'
+[0.908s] Level 5:colcon.colcon_core.verb:set package 'rf2o_laser_odometry' build argument 'cmake_target' from command line to 'None'
+[0.908s] Level 5:colcon.colcon_core.verb:set package 'rf2o_laser_odometry' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.908s] Level 5:colcon.colcon_core.verb:set package 'rf2o_laser_odometry' build argument 'cmake_clean_cache' from command line to 'False'
+[0.908s] Level 5:colcon.colcon_core.verb:set package 'rf2o_laser_odometry' build argument 'cmake_clean_first' from command line to 'False'
+[0.909s] Level 5:colcon.colcon_core.verb:set package 'rf2o_laser_odometry' build argument 'cmake_force_configure' from command line to 'False'
+[0.909s] Level 5:colcon.colcon_core.verb:set package 'rf2o_laser_odometry' build argument 'ament_cmake_args' from command line to 'None'
+[0.909s] Level 5:colcon.colcon_core.verb:set package 'rf2o_laser_odometry' build argument 'catkin_cmake_args' from command line to 'None'
+[0.909s] Level 5:colcon.colcon_core.verb:set package 'rf2o_laser_odometry' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.909s] DEBUG:colcon.colcon_core.verb:Building package 'rf2o_laser_odometry' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/jetson/mecanum-ugv-slam-nav2/build/rf2o_laser_odometry', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry', 'merge_install': False, 'path': '/home/jetson/mecanum-ugv-slam-nav2/ros2_ws/src/rf2o_laser_odometry', 'symlink_install': False, 'test_result_base': None}
+[0.909s] Level 5:colcon.colcon_core.verb:set package 'rplidar_ros' build argument 'cmake_args' from command line to 'None'
+[0.909s] Level 5:colcon.colcon_core.verb:set package 'rplidar_ros' build argument 'cmake_target' from command line to 'None'
+[0.910s] Level 5:colcon.colcon_core.verb:set package 'rplidar_ros' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.910s] Level 5:colcon.colcon_core.verb:set package 'rplidar_ros' build argument 'cmake_clean_cache' from command line to 'False'
+[0.910s] Level 5:colcon.colcon_core.verb:set package 'rplidar_ros' build argument 'cmake_clean_first' from command line to 'False'
+[0.910s] Level 5:colcon.colcon_core.verb:set package 'rplidar_ros' build argument 'cmake_force_configure' from command line to 'False'
+[0.910s] Level 5:colcon.colcon_core.verb:set package 'rplidar_ros' build argument 'ament_cmake_args' from command line to 'None'
+[0.910s] Level 5:colcon.colcon_core.verb:set package 'rplidar_ros' build argument 'catkin_cmake_args' from command line to 'None'
+[0.910s] Level 5:colcon.colcon_core.verb:set package 'rplidar_ros' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.910s] DEBUG:colcon.colcon_core.verb:Building package 'rplidar_ros' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/jetson/mecanum-ugv-slam-nav2/build/rplidar_ros', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros', 'merge_install': False, 'path': '/home/jetson/mecanum-ugv-slam-nav2/ros2_ws/src/rplidar_ros', 'symlink_install': False, 'test_result_base': None}
+[0.910s] Level 5:colcon.colcon_core.verb:set package 'rover' build argument 'cmake_args' from command line to 'None'
+[0.911s] Level 5:colcon.colcon_core.verb:set package 'rover' build argument 'cmake_target' from command line to 'None'
+[0.911s] Level 5:colcon.colcon_core.verb:set package 'rover' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.911s] Level 5:colcon.colcon_core.verb:set package 'rover' build argument 'cmake_clean_cache' from command line to 'False'
+[0.911s] Level 5:colcon.colcon_core.verb:set package 'rover' build argument 'cmake_clean_first' from command line to 'False'
+[0.911s] Level 5:colcon.colcon_core.verb:set package 'rover' build argument 'cmake_force_configure' from command line to 'False'
+[0.911s] Level 5:colcon.colcon_core.verb:set package 'rover' build argument 'ament_cmake_args' from command line to 'None'
+[0.911s] Level 5:colcon.colcon_core.verb:set package 'rover' build argument 'catkin_cmake_args' from command line to 'None'
+[0.911s] Level 5:colcon.colcon_core.verb:set package 'rover' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.911s] DEBUG:colcon.colcon_core.verb:Building package 'rover' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/jetson/mecanum-ugv-slam-nav2/build/rover', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/jetson/mecanum-ugv-slam-nav2/install/rover', 'merge_install': False, 'path': '/home/jetson/mecanum-ugv-slam-nav2/ros2_ws/src/rover', 'symlink_install': False, 'test_result_base': None}
+[0.911s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.913s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.914s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/jetson/mecanum-ugv-slam-nav2/ros2_ws/src/rf2o_laser_odometry' with build type 'ament_cmake'
+[0.914s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/jetson/mecanum-ugv-slam-nav2/ros2_ws/src/rf2o_laser_odometry'
+[0.921s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.921s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.921s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.929s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/jetson/mecanum-ugv-slam-nav2/ros2_ws/src/rplidar_ros' with build type 'ament_cmake'
+[0.930s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/jetson/mecanum-ugv-slam-nav2/ros2_ws/src/rplidar_ros'
+[0.930s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.930s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.944s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson/mecanum-ugv-slam-nav2/build/rf2o_laser_odometry': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson/mecanum-ugv-slam-nav2/install/rover:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/jetson/mecanum-ugv-slam-nav2/ros2_ws/src/rf2o_laser_odometry -DCMAKE_INSTALL_PREFIX=/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry
+[0.956s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson/mecanum-ugv-slam-nav2/build/rplidar_ros': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson/mecanum-ugv-slam-nav2/install/rover:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/jetson/mecanum-ugv-slam-nav2/ros2_ws/src/rplidar_ros -DCMAKE_INSTALL_PREFIX=/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros
+[2.692s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson/mecanum-ugv-slam-nav2/build/rplidar_ros' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson/mecanum-ugv-slam-nav2/install/rover:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/jetson/mecanum-ugv-slam-nav2/ros2_ws/src/rplidar_ros -DCMAKE_INSTALL_PREFIX=/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros
+[2.695s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson/mecanum-ugv-slam-nav2/build/rplidar_ros': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson/mecanum-ugv-slam-nav2/install/rover:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/jetson/mecanum-ugv-slam-nav2/build/rplidar_ros -- -j6 -l6
+[2.887s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson/mecanum-ugv-slam-nav2/build/rplidar_ros' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson/mecanum-ugv-slam-nav2/install/rover:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/jetson/mecanum-ugv-slam-nav2/build/rplidar_ros -- -j6 -l6
+[2.912s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson/mecanum-ugv-slam-nav2/build/rplidar_ros': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson/mecanum-ugv-slam-nav2/install/rover:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/jetson/mecanum-ugv-slam-nav2/build/rplidar_ros
+[2.968s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson/mecanum-ugv-slam-nav2/build/rf2o_laser_odometry' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson/mecanum-ugv-slam-nav2/install/rover:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/jetson/mecanum-ugv-slam-nav2/ros2_ws/src/rf2o_laser_odometry -DCMAKE_INSTALL_PREFIX=/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry
+[2.971s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson/mecanum-ugv-slam-nav2/build/rf2o_laser_odometry': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson/mecanum-ugv-slam-nav2/install/rover:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/jetson/mecanum-ugv-slam-nav2/build/rf2o_laser_odometry -- -j6 -l6
+[2.973s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(rplidar_ros)
+[2.974s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson/mecanum-ugv-slam-nav2/build/rplidar_ros' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson/mecanum-ugv-slam-nav2/install/rover:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/jetson/mecanum-ugv-slam-nav2/build/rplidar_ros
+[2.982s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros' for CMake module files
+[2.983s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros' for CMake config files
+[2.984s] Level 1:colcon.colcon_core.shell:create_environment_hook('rplidar_ros', 'cmake_prefix_path')
+[2.984s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/hook/cmake_prefix_path.ps1'
+[2.986s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/hook/cmake_prefix_path.dsv'
+[2.988s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/hook/cmake_prefix_path.sh'
+[2.990s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/lib'
+[2.990s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/bin'
+[2.990s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/lib/pkgconfig/rplidar_ros.pc'
+[2.991s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/lib/python3.12/site-packages'
+[2.992s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/bin'
+[2.992s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/package.ps1'
+[2.995s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/package.dsv'
+[2.996s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/package.sh'
+[2.998s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/package.bash'
+[3.000s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/package.zsh'
+[3.001s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/colcon-core/packages/rplidar_ros)
+[3.003s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(rplidar_ros)
+[3.004s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros' for CMake module files
+[3.005s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros' for CMake config files
+[3.006s] Level 1:colcon.colcon_core.shell:create_environment_hook('rplidar_ros', 'cmake_prefix_path')
+[3.006s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/hook/cmake_prefix_path.ps1'
+[3.007s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/hook/cmake_prefix_path.dsv'
+[3.008s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/hook/cmake_prefix_path.sh'
+[3.009s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/lib'
+[3.009s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/bin'
+[3.009s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/lib/pkgconfig/rplidar_ros.pc'
+[3.010s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/lib/python3.12/site-packages'
+[3.011s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/bin'
+[3.011s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/package.ps1'
+[3.013s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/package.dsv'
+[3.014s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/package.sh'
+[3.014s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/package.bash'
+[3.015s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/package.zsh'
+[3.016s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/colcon-core/packages/rplidar_ros)
+[3.136s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson/mecanum-ugv-slam-nav2/build/rf2o_laser_odometry' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson/mecanum-ugv-slam-nav2/install/rover:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/jetson/mecanum-ugv-slam-nav2/build/rf2o_laser_odometry -- -j6 -l6
+[3.140s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson/mecanum-ugv-slam-nav2/build/rf2o_laser_odometry': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson/mecanum-ugv-slam-nav2/install/rover:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/jetson/mecanum-ugv-slam-nav2/build/rf2o_laser_odometry
+[3.190s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(rf2o_laser_odometry)
+[3.191s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry' for CMake module files
+[3.191s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson/mecanum-ugv-slam-nav2/build/rf2o_laser_odometry' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson/mecanum-ugv-slam-nav2/install/rover:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/jetson/mecanum-ugv-slam-nav2/build/rf2o_laser_odometry
+[3.193s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry' for CMake config files
+[3.195s] Level 1:colcon.colcon_core.shell:create_environment_hook('rf2o_laser_odometry', 'cmake_prefix_path')
+[3.195s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/hook/cmake_prefix_path.ps1'
+[3.197s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/hook/cmake_prefix_path.dsv'
+[3.198s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/hook/cmake_prefix_path.sh'
+[3.200s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/lib'
+[3.201s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/bin'
+[3.201s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/lib/pkgconfig/rf2o_laser_odometry.pc'
+[3.202s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/lib/python3.12/site-packages'
+[3.203s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/bin'
+[3.204s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.ps1'
+[3.206s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.dsv'
+[3.208s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.sh'
+[3.209s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.bash'
+[3.210s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.zsh'
+[3.212s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/colcon-core/packages/rf2o_laser_odometry)
+[3.213s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(rf2o_laser_odometry)
+[3.214s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry' for CMake module files
+[3.216s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry' for CMake config files
+[3.217s] Level 1:colcon.colcon_core.shell:create_environment_hook('rf2o_laser_odometry', 'cmake_prefix_path')
+[3.217s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/hook/cmake_prefix_path.ps1'
+[3.219s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/hook/cmake_prefix_path.dsv'
+[3.220s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/hook/cmake_prefix_path.sh'
+[3.222s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/lib'
+[3.223s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/bin'
+[3.223s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/lib/pkgconfig/rf2o_laser_odometry.pc'
+[3.224s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/lib/python3.12/site-packages'
+[3.225s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/bin'
+[3.226s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.ps1'
+[3.228s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.dsv'
+[3.230s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.sh'
+[3.231s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.bash'
+[3.233s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.zsh'
+[3.234s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry/share/colcon-core/packages/rf2o_laser_odometry)
+[3.235s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/jetson/mecanum-ugv-slam-nav2/ros2_ws/src/rover' with build type 'ament_python'
+[3.236s] Level 1:colcon.colcon_core.shell:create_environment_hook('rover', 'ament_prefix_path')
+[3.237s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/hook/ament_prefix_path.ps1'
+[3.239s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/hook/ament_prefix_path.dsv'
+[3.240s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/hook/ament_prefix_path.sh'
+[3.242s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[3.242s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[4.039s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/jetson/mecanum-ugv-slam-nav2/ros2_ws/src/rover'
+[4.040s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[4.040s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[5.959s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: sdist, symlink_data, build_ext, build_clib, easy_install, check, test, install_scripts, upload_docs, rotate, extract_messages, develop, bdist_rpm, install_lib, egg_info, bdist, alias, install_egg_info, upload, bdist_egg, dist_info, install_headers, build_py, install_data, update_catalog, install, bdist_dumb, compile_catalog, saveopts, init_catalog, build_scripts, build, clean, editable_wheel, setopt, register
+[5.962s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson/mecanum-ugv-slam-nav2/build/rover': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/jetson/mecanum-ugv-slam-nav2/build/rover/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/jetson/mecanum-ugv-slam-nav2/build/rover/build
+[7.574s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson/mecanum-ugv-slam-nav2/build/rover' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/jetson/mecanum-ugv-slam-nav2/build/rover/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/jetson/mecanum-ugv-slam-nav2/build/rover/build
+[7.578s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson/mecanum-ugv-slam-nav2/ros2_ws/src/rover': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/jetson/mecanum-ugv-slam-nav2/build/rover/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/rover build --build-base /home/jetson/mecanum-ugv-slam-nav2/build/rover/build install --record /home/jetson/mecanum-ugv-slam-nav2/build/rover/install.log --install-scripts $base/lib/rover --single-version-externally-managed install_data --force
+[9.300s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rover' for CMake module files
+[9.301s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson/mecanum-ugv-slam-nav2/ros2_ws/src/rover' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/jetson/mecanum-ugv-slam-nav2/build/rover/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/rover build --build-base /home/jetson/mecanum-ugv-slam-nav2/build/rover/build install --record /home/jetson/mecanum-ugv-slam-nav2/build/rover/install.log --install-scripts $base/lib/rover --single-version-externally-managed install_data --force
+[9.302s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rover' for CMake config files
+[9.305s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rover/lib'
+[9.305s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rover/bin'
+[9.305s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/pkgconfig/rover.pc'
+[9.306s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/python3.12/site-packages'
+[9.307s] Level 1:colcon.colcon_core.shell:create_environment_hook('rover', 'pythonpath')
+[9.307s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/hook/pythonpath.ps1'
+[9.309s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/hook/pythonpath.dsv'
+[9.310s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/hook/pythonpath.sh'
+[9.313s] Level 1:colcon.colcon_core.environment:checking '/home/jetson/mecanum-ugv-slam-nav2/install/rover/bin'
+[9.313s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(rover)
+[9.314s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/package.ps1'
+[9.316s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/package.dsv'
+[9.318s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/package.sh'
+[9.320s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/package.bash'
+[9.321s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/package.zsh'
+[9.322s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/jetson/mecanum-ugv-slam-nav2/install/rover/share/colcon-core/packages/rover)
+[9.323s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[9.324s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[9.324s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[9.325s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[9.327s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[9.327s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/jetson/mecanum-ugv-slam-nav2/install/local_setup.ps1'
+[9.331s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/jetson/mecanum-ugv-slam-nav2/install/_local_setup_util_ps1.py'
+[9.336s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/jetson/mecanum-ugv-slam-nav2/install/setup.ps1'
+[9.340s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/jetson/mecanum-ugv-slam-nav2/install/local_setup.sh'
+[9.342s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/jetson/mecanum-ugv-slam-nav2/install/_local_setup_util_sh.py'
+[9.344s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/jetson/mecanum-ugv-slam-nav2/install/setup.sh'
+[9.348s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/jetson/mecanum-ugv-slam-nav2/install/local_setup.bash'
+[9.350s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/jetson/mecanum-ugv-slam-nav2/install/setup.bash'
+[9.354s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/jetson/mecanum-ugv-slam-nav2/install/local_setup.zsh'
+[9.356s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/jetson/mecanum-ugv-slam-nav2/install/setup.zsh'

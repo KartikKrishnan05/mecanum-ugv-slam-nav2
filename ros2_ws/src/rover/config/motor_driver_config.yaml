@@ -8,14 +8,17 @@
     half_track: 0.118       # m
     # Wheel speed at full output (rad/s). JGB37-520 at 12 V: 34.9 (333 rpm, 1:30)
     # or 11.5 (110 rpm, 1:90). Too high drives slowly; too low overspeeds.
-    max_wheel_speed: 34.9
+    # Measured 2026-12-14: actual speed was ~1/3 of commanded with 34.9, so this
+    # robot has the 1:90 gearbox.
+    max_wheel_speed: 11.5
 
     # Stop all wheels if no command arrives for this long (s).
     cmd_timeout: 0.5
 
     # Flip a whole direction of motion: [forward, strafe, rotate], each 1 or -1.
-    # This robot drove backward on a forward command, so forward is flipped.
-    axis_sign: [-1, 1, 1]
+    # The robot drives with the README's rear as its front: a 180 degree turn, which
+    # flips forward AND strafe (not rotation). Measured 2026-12-14 against LiDAR odometry.
+    axis_sign: [-1, -1, 1]
 
     # Flip a wheel that spins the wrong way: 1 or -1
     wheel_sign: [1, 1, 1, 1]
@@ -27,7 +30,8 @@
 
     # --- uno mode ---
     uno_port: "/dev/mecanum_uno"
-    uno_motors: [1, 4, 2, 3]  # shield motor port (M1-M4) of each wheel
+    # Measured 2026-12-14 (single-port spin test): M1+M3 share a side, M2+M4 the other.
+    uno_motors: [1, 4, 3, 2]  # shield motor port (M1-M4) of each wheel
 
     # --- PCA9685 (hbridge and esc modes) ---
     i2c_bus: 7  # Jetson Orin Nano header pins 3 (SDA) and 5 (SCL)

@@ -1,0 +1,70 @@
+[0.020s] Invoking command in '/home/jetson/mecanum-ugv-slam-nav2/build/rplidar_ros': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/jetson/mecanum-ugv-slam-nav2/build/rplidar_ros -- -j6 -l6
+[0.056s] gmake: Warning: File 'Makefile' has modification time 1796749155 s in the future
+[0.134s] gmake[1]: Warning: File 'CMakeFiles/Makefile2' has modification time 1796749155 s in the future
+[0.142s] gmake[2]: Warning: File 'CMakeFiles/rplidar_client.dir/flags.make' has modification time 1796741810 s in the future
+[0.147s] gmake[2]: Warning: File 'CMakeFiles/rplidar_node.dir/flags.make' has modification time 1796741810 s in the future
+[0.156s] gmake[2]: Warning: File 'CMakeFiles/rplidar_composition.dir/flags.make' has modification time 1796741810 s in the future
+[0.163s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[0.168s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[0.169s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[0.169s] gmake[2]: Warning: File 'CMakeFiles/rplidar_client.dir/flags.make' has modification time 1796741810 s in the future
+[0.181s] gmake[2]: Warning: File 'CMakeFiles/rplidar_node.dir/flags.make' has modification time 1796741810 s in the future
+[0.182s] gmake[2]: Warning: File 'CMakeFiles/rplidar_composition.dir/flags.make' has modification time 1796741810 s in the future
+[0.195s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[0.195s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[0.196s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[0.211s] [ 18%] Built target rplidar_client
+[0.211s] [100%] Built target rplidar_composition
+[0.212s] [100%] Built target rplidar_node
+[0.214s] gmake[1]: warning:  Clock skew detected.  Your build may be incomplete.
+[0.231s] gmake: warning:  Clock skew detected.  Your build may be incomplete.
+[0.259s] Invoked command in '/home/jetson/mecanum-ugv-slam-nav2/build/rplidar_ros' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/jetson/mecanum-ugv-slam-nav2/build/rplidar_ros -- -j6 -l6
+[0.261s] Invoking command in '/home/jetson/mecanum-ugv-slam-nav2/build/rplidar_ros': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/jetson/mecanum-ugv-slam-nav2/build/rplidar_ros
+[0.275s] -- Install configuration: ""
+[0.276s] -- Execute custom install script
+[0.278s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/rplidar_a1_launch.py
+[0.278s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/rplidar_a2m12_launch.py
+[0.279s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/rplidar_a2m7_launch.py
+[0.279s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/rplidar_a2m8_launch.py
+[0.280s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/rplidar_a3_launch.py
+[0.280s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/rplidar_c1_launch.py
+[0.281s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/rplidar_s1_launch.py
+[0.281s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/rplidar_s1_tcp_launch.py
+[0.282s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/rplidar_s2_launch.py
+[0.282s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/rplidar_s2e_launch.py
+[0.283s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/rplidar_s3_launch.py
+[0.283s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/rplidar_t1_launch.py
+[0.283s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/view_rplidar_a1_launch.py
+[0.283s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/view_rplidar_a2m12_launch.py
+[0.283s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/view_rplidar_a2m7_launch.py
+[0.284s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/view_rplidar_a2m8_launch.py
+[0.284s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/view_rplidar_a3_launch.py
+[0.284s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/view_rplidar_c1_launch.py
+[0.285s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/view_rplidar_s1_launch.py
+[0.285s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/view_rplidar_s1_tcp_launch.py
+[0.285s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/view_rplidar_s2_launch.py
+[0.285s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/view_rplidar_s2e_launch.py
+[0.286s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/view_rplidar_s3_launch.py
+[0.286s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/launch/view_rplidar_t1_launch.py
+[0.287s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/rviz/rplidar_ros.rviz
+[0.288s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/lib/rplidar_ros/rplidar_node
+[0.288s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/lib/rplidar_ros/rplidar_composition
+[0.288s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/lib/rplidar_ros/rplidar_client
+[0.289s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/ament_index/resource_index/package_run_dependencies/rplidar_ros
+[0.289s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/ament_index/resource_index/parent_prefix_path/rplidar_ros
+[0.290s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/environment/ament_prefix_path.sh
+[0.290s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/environment/ament_prefix_path.dsv
+[0.291s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/environment/path.sh
+[0.291s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/environment/path.dsv
+[0.291s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/local_setup.bash
+[0.292s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/local_setup.sh
+[0.293s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/local_setup.zsh
+[0.293s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/local_setup.dsv
+[0.293s] -- Symlinking: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/package.dsv
+[0.311s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/ament_index/resource_index/packages/rplidar_ros
+[0.311s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/cmake/ament_cmake_export_dependencies-extras.cmake
+[0.312s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/cmake/ament_cmake_export_include_directories-extras.cmake
+[0.313s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/cmake/rplidar_rosConfig.cmake
+[0.313s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/cmake/rplidar_rosConfig-version.cmake
+[0.313s] -- Up-to-date symlink: /home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros/share/rplidar_ros/package.xml
+[0.378s] Invoked command in '/home/jetson/mecanum-ugv-slam-nav2/build/rplidar_ros' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/jetson/mecanum-ugv-slam-nav2/build/rplidar_ros

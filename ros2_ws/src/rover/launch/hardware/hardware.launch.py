@@ -125,10 +125,13 @@ def generate_launch_description() -> LaunchDescription:
 
     # 7. Static TF: base_link → laser (x y z yaw pitch roll).
     #    MEASURE THIS on your robot. Yaw of pi = LiDAR mounted facing backwards.
+    #    Estimated 2026-12-14 from LiDAR odometry on test drives: the LiDAR faces
+    #    forward but turned 17.4 deg (0.305 rad) left, and sits ~0.18 m ahead of the
+    #    rotation centre. Check x with a tape measure.
     lidar_tf_publisher = Node(
         package="tf2_ros",
         executable="static_transform_publisher",
-        arguments=["0", "0", "0.25", "3.14159", "0", "0", "base_link", "laser"],
+        arguments=["0.18", "0", "0.25", "0.305", "0", "0", "base_link", "laser"],
     )
 
     return LaunchDescription(

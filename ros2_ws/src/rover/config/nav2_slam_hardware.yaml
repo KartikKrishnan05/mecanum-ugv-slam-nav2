@@ -43,21 +43,22 @@ controller_server:
       xy_goal_tolerance: 0.2  # The robot is considered "at the goal" when it's within 35cm of the target position
       yaw_goal_tolerance: 0.25
 
-    # MPPI with the Omni motion model: drives, strafes and rotates at once.
-    # There is deliberately no PreferForward / PathAngle critic, so strafing is free.
+    # Carpet: the rollers barely strafe there, so drive like a car (DiffDrive):
+    # turn toward the path, then go forward. On hard floors set motion_model "Omni"
+    # and the critics back to [..., "PathFollowCritic", "TwirlingCritic"] to strafe.
     FollowPath:
       plugin: "nav2_mppi_controller::MPPIController"
-      motion_model: "Omni"
+      motion_model: "DiffDrive"
       time_steps: 28
       model_dt: 0.1       # must be >= 1 / controller_frequency
       batch_size: 1000   # lower this if the CPU cannot keep up
       iteration_count: 1
-      vx_max: 0.2
-      vx_min: -0.2
+      vx_max: 0.35
+      vx_min: -0.25
       vy_max: 0.2
-      wz_max: 1.0
-      ax_max: 0.5
-      ax_min: -0.5
+      wz_max: 1.2
+      ax_max: 0.8
+      ax_min: -0.8
       ay_max: 0.5
       ay_min: -0.5
       az_max: 3.0
@@ -70,7 +71,7 @@ controller_server:
       gamma: 0.015
       visualize: false
       regenerate_noises: true
-      critics: ["ConstraintCritic", "CostCritic", "GoalCritic", "GoalAngleCritic", "PathAlignCritic", "PathFollowCritic", "TwirlingCritic"]
+      critics: ["ConstraintCritic", "CostCritic", "GoalCritic", "GoalAngleCritic", "PathAlignCritic", "PathFollowCritic", "PathAngleCritic", "PreferForwardCritic"]
       ConstraintCritic:
         enabled: true
         cost_power: 1
@@ -109,10 +110,23 @@ controller_server:
         cost_weight: 5.0
         offset_from_furthest: 5
         threshold_to_consider: 1.4
-      TwirlingCritic:   # discourages pointless spinning on the way
+      TwirlingCritic:   # discourages pointless spinning on the way (Omni only)
         enabled: true
         cost_power: 1
         cost_weight: 10.0
+      PathAngleCritic:   # turn to face the path (DiffDrive)
+        enabled: true
+        cost_power: 1
+        cost_weight: 2.0
+        offset_from_furthest: 4
+        threshold_to_consider: 0.5
+        max_angle_to_furthest: 1.0
+        mode: 0
+      PreferForwardCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 5.0
+        threshold_to_consider: 0.5
 
 map_server:
   ros__parameters:
@@ -309,9 +323,9 @@ velocity_smoother:
     feedback: "OPEN_LOOP"       # Trust the commanded velocity, not the measured odometry, for smoothing calculations
 
     # Format: [forward/backward (m/s), sideways (m/s), rotation (rad/s)]
-    max_velocity: [0.2, 0.2, 1.0]  # [x, y, theta]
-    min_velocity: [-0.2, -0.2, -1.0]  # [x, y, theta]
-    max_accel: [0.6, 0.6, 3.0]  # [x, y, theta]
+    max_velocity: [0.35, 0.2, 1.2]  # [x, y, theta]
+    min_velocity: [-0.25, -0.2, -1.2]  # [x, y, theta]
+    max_accel: [0.8, 0.6, 3.0]  # [x, y, theta]
     max_decel: [-1.5, -1.5, -3.0]  # [x, y, theta]
     deadband_velocity: [0.01, 0.01, 0.02]  # [x, y, theta]
 

@@ -1,0 +1,108 @@
+[3.854s] Invoking command in '/home/jetson/mecanum-ugv-slam-nav2/build/rover': AMENT_PREFIX_PATH=/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros:/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros:/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/jetson/mecanum-ugv-slam-nav2/build/rover/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/jetson/mecanum-ugv-slam-nav2/build/rover/build --no-deps symlink_data
+[4.979s] running develop
+[5.485s] running egg_info
+[5.486s] creating rover.egg-info
+[5.533s] writing rover.egg-info/PKG-INFO
+[5.533s] writing dependency_links to rover.egg-info/dependency_links.txt
+[5.534s] writing entry points to rover.egg-info/entry_points.txt
+[5.534s] writing requirements to rover.egg-info/requires.txt
+[5.534s] writing top-level names to rover.egg-info/top_level.txt
+[5.534s] writing manifest file 'rover.egg-info/SOURCES.txt'
+[5.644s] reading manifest file 'rover.egg-info/SOURCES.txt'
+[5.647s] writing manifest file 'rover.egg-info/SOURCES.txt'
+[5.725s] running build_ext
+[5.725s] Creating /home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/python3.12/site-packages/rover.egg-link (link to .)
+[5.727s] Installing frontier_explorer script to /home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/rover
+[5.727s] Installing motor_driver_mecanum script to /home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/rover
+[5.728s] Installing teleop_joystick script to /home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/rover
+[5.728s] Installing teleop_keyboard script to /home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/rover
+[5.728s] Installing twist_stamper script to /home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/rover
+[5.729s] 
+[5.729s] Installed /home/jetson/mecanum-ugv-slam-nav2/build/rover
+[5.729s] running symlink_data
+[5.729s] creating /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/ament_index
+[5.729s] creating /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/ament_index/resource_index
+[5.729s] creating /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/ament_index/resource_index/packages
+[5.730s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/resource/rover -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/ament_index/resource_index/packages
+[5.730s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/package.xml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover
+[5.730s] creating /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/launch
+[5.730s] creating /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/launch/simulation
+[5.731s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/launch/simulation/ros_gz_bridge.launch.py -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/launch/simulation
+[5.731s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/launch/simulation/simulation.launch.py -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/launch/simulation
+[5.731s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/launch/simulation/robot_state_publisher.launch.py -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/launch/simulation
+[5.731s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/launch/simulation/navigation2.launch.py -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/launch/simulation
+[5.731s] creating /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/launch/hardware
+[5.732s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/launch/hardware/motor_driver.launch.py -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/launch/hardware
+[5.732s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/launch/hardware/hardware.launch.py -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/launch/hardware
+[5.732s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/launch/hardware/teleop.launch.py -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/launch/hardware
+[5.732s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/launch/hardware/twist_mux.launch.py -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/launch/hardware
+[5.732s] creating /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/rviz
+[5.733s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/rviz/my_rviz_config.rviz -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/rviz
+[5.733s] creating /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.733s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/office_map_3rdfloor_0106_vers4.pgm -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.733s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/3rd_floor_officemap.png -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.733s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/map_1779454416.png -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.734s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/office_map_3rdfloor_0106_vers4.png -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.734s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/office_floor_3rdfloor_0106_vers2.pgm -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.734s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/office_map_3rdfloor_0106.png -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.734s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/corridor_simulation.yaml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.734s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/3rdfloor_office.pgm -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.735s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/office_floor_3rdfloor_0106_vers2.png -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.735s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/3rd_floor_officemap_vers2.yaml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.735s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/corridor_simulation.png -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.735s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/3rdfloor_office.yaml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.735s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/office_map_3rdfloor_0106_vers4.yaml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.736s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/empty_world.yaml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.736s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/corridor_simulation.pgm -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.736s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/3rd_floor_officemap.yaml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.736s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/3rd_floor_officemap.pgm -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.736s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/empty_world.pgm -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.737s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/office_map_3rdfloor_0106.pgm -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.737s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/empty_world.png -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.737s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/office_floor_3rdfloor_vers5.yaml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.737s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/office_map_3rdfloor_0106.yaml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.737s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/office_floor_3rdfloor_0106_vers2.yaml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.737s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/office_floor_3rdfloor_vers5.pgm -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.738s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/3rd_floor_officemap_vers2.png -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.738s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/3rd_floor_officemap_vers2.pgm -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.738s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/office_floor_3rdfloor_vers5.png -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.738s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/map_1779454416.yaml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.738s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/map_1779454416.pgm -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps
+[5.739s] creating /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps/outdated
+[5.739s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/outdated/3rd_floor_run1.yaml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps/outdated
+[5.739s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/outdated/office_map_3rdfloor.yaml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps/outdated
+[5.739s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/outdated/office_map_noscan.pgm -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps/outdated
+[5.739s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/outdated/3rd_floor_run1.pgm -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps/outdated
+[5.740s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/outdated/3rd_floor_run1.png -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps/outdated
+[5.740s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/outdated/office_map_noscan.png -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps/outdated
+[5.740s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/outdated/office_map_noscan.yaml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps/outdated
+[5.740s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/outdated/office_map_3rdfloor.pgm -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps/outdated
+[5.740s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/maps/outdated/office_map_3rdfloor.png -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/maps/outdated
+[5.740s] creating /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/config
+[5.741s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/config/nav2_slam_hardware.yaml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/config
+[5.741s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/config/mapper_params_online_async.yaml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/config
+[5.741s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/config/nav2_sim.yaml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/config
+[5.741s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/config/twist_mux.yaml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/config
+[5.742s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/config/teleop_config.yaml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/config
+[5.742s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/config/ros2_controllers.yaml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/config
+[5.742s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/config/nav2_hardware.yaml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/config
+[5.742s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/config/motor_driver_config.yaml -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/config
+[5.742s] creating /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/urdf
+[5.742s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/urdf/lidar.xacro -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/urdf
+[5.743s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/urdf/ros2_control.xacro -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/urdf
+[5.743s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/urdf/rover_core.xacro -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/urdf
+[5.743s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/urdf/rover_roscontrol.urdf.xacro -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/urdf
+[5.743s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/urdf/rover.urdf.xacro -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/urdf
+[5.743s] creating /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/meshes
+[5.744s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/meshes/wheel_frame_a.stl -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/meshes
+[5.744s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/meshes/wheel_rollers_a.stl -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/meshes
+[5.744s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/meshes/wheel_caps_a.stl -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/meshes
+[5.744s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/meshes/wheel_hub.stl -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/meshes
+[5.744s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/meshes/lidar_2d_v2.dae -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/meshes
+[5.745s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/meshes/wheel_rollers_b.stl -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/meshes
+[5.745s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/meshes/wheel_frame_b.stl -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/meshes
+[5.745s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/meshes/chassis_plate.stl -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/meshes
+[5.745s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/meshes/wheel_caps_b.stl -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/meshes
+[5.745s] creating /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/world
+[5.745s] symbolically linking /home/jetson/mecanum-ugv-slam-nav2/build/rover/world/world.sdf -> /home/jetson/mecanum-ugv-slam-nav2/install/rover/share/rover/world
+[5.857s] Invoked command in '/home/jetson/mecanum-ugv-slam-nav2/build/rover' returned '0': AMENT_PREFIX_PATH=/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros:/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/jetson/mecanum-ugv-slam-nav2/install/rplidar_ros:/home/jetson/mecanum-ugv-slam-nav2/install/rf2o_laser_odometry:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/jetson/mecanum-ugv-slam-nav2/build/rover/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson/mecanum-ugv-slam-nav2/install/rover/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/jetson/mecanum-ugv-slam-nav2/build/rover/build --no-deps symlink_data
