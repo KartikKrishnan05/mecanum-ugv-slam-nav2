@@ -50,6 +50,9 @@ class KeyboardTeleop(Node):
         self.linear = 0.0
         self.strafe = 0.0
         self.angular = 0.0
+        # Publish only while moving, plus one final stop: an idle teleop that keeps
+        # sending zeros outranks Nav2 in twist_mux and freezes the robot.
+        self.was_moving = False
 
         self.get_logger().info("Keyboard Teleop Started")
         print(HELP_MSG)
@@ -97,7 +100,10 @@ class KeyboardTeleop(Node):
 
         twist.linear.y = self.strafe * self.s_limit
         twist.angular.z = self.angular * self.r_limit
-        self.pub.publish(twist)
+        moving = any((self.linear, self.strafe, self.angular))
+        if moving or self.was_moving:
+            self.pub.publish(twist)
+        self.was_moving = moving
         print(
             f"Fwd: {twist.linear.x:.2f} | Strafe: {twist.linear.y:.2f} "
             f"| Rot: {twist.angular.z:.2f}   ",
