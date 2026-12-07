@@ -43,10 +43,10 @@ class MecanumMotorDriver(Node):
         self.declare_parameters(
             namespace="",
             parameters=[
-                ("wheel_radius", 0.05),
-                ("half_wheelbase", 0.15),
-                ("half_track", 0.13),
-                ("max_wheel_speed", 20.0),
+                ("wheel_radius", 0.0485),
+                ("half_wheelbase", 0.138),
+                ("half_track", 0.118),
+                ("max_wheel_speed", 34.9),
                 ("cmd_timeout", 0.5),
                 ("wheel_sign", [1, 1, 1, 1]),
                 ("i2c_bus", 1),

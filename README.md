@@ -75,14 +75,17 @@ cmd_vel_mux -> motor_driver_mecanum -> PCA9685 -> 4 motors                    (h
 
 ### Robot model
 
-`urdf/rover_core.xacro` is an original model made only of primitive shapes, with
-visible 45° rollers. The orange bumper marks the front.
+`urdf/rover_core.xacro` reproduces the omnidrive car kit: slotted cross-shaped plate,
+97 mm mecanum wheels and JGB37-520 motors. Set `finish` in that file to `black` or
+`silver`. The LiDAR deck and the orange front marker are additions.
+
+Dimensions were estimated from the kit's assembly video; check them against yours.
 
 | | |
 | --- | --- |
-| Wheel radius | 0.05 m |
-| Wheelbase / track | 0.30 m / 0.26 m |
-| Navigation footprint | 0.42 × 0.37 m |
+| Wheel radius | 0.0485 m |
+| Wheelbase / track | 0.276 m / 0.236 m |
+| Navigation footprint | 0.39 × 0.34 m |
 
 Simulating every roller is slow and unstable, so each wheel collides as a **sphere
 with directional friction**: full grip along the contact roller's axis, none across
@@ -92,7 +95,7 @@ and the [gz_ros2_control demo](https://github.com/ros-controls/gz_ros2_control/t
 
 ### Kinematics
 
-With wheel radius $r$ and $L$ = half wheelbase + half track = 0.28 m:
+With wheel radius $r$ and $L$ = half wheelbase + half track = 0.256 m:
 
 ```text
 front_left  = (vx - vy - L*wz) / r      front_right = (vx + vy + L*wz) / r

@@ -22,9 +22,9 @@ mecanum_drive_controller:
 
     kinematics:
       base_frame_offset: {x: 0.0, y: 0.0, theta: 0.0}
-      wheels_radius: 0.05
-      # half wheelbase + half track = 0.15 + 0.13
-      sum_of_robot_center_projection_on_X_Y_axis: 0.28
+      wheels_radius: 0.0485
+      # half wheelbase + half track = 0.138 + 0.118
+      sum_of_robot_center_projection_on_X_Y_axis: 0.256
 
     base_frame_id: "base_footprint"
     odom_frame_id: "odom"

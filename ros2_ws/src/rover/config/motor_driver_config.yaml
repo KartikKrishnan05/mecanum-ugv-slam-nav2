@@ -3,11 +3,12 @@
     # All per-wheel lists are ordered: [front_left, front_right, rear_left, rear_right]
 
     # --- Kinematics (must match urdf/rover_core.xacro; measure your robot) ---
-    wheel_radius: 0.05     # m
-    half_wheelbase: 0.15   # m
-    half_track: 0.13       # m
-    # Wheel speed at full output (rad/s). Measure: wheels off the ground, full duty.
-    max_wheel_speed: 20.0
+    wheel_radius: 0.0485     # m
+    half_wheelbase: 0.138   # m
+    half_track: 0.118       # m
+    # Wheel speed at full output (rad/s). JGB37-520 at 12 V: 34.9 (333 rpm, 1:30)
+    # or 11.5 (110 rpm, 1:90). Too high drives slowly; too low overspeeds.
+    max_wheel_speed: 34.9
 
     # Stop all wheels if no command arrives for this long (s).
     cmd_timeout: 0.5

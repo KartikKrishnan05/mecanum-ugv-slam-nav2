@@ -210,7 +210,7 @@ local_costmap:
       resolution: 0.05
       
       # --- FOOTPRINT CONFIGURATION ---
-      footprint: "[ [0.21, 0.185], [0.21, -0.185], [-0.21, -0.185], [-0.21, 0.185] ]"
+      footprint: "[ [0.195, 0.17], [0.195, -0.17], [-0.195, -0.17], [-0.195, 0.17] ]"
       
       plugins: ["voxel_layer", "inflation_layer"]
       
@@ -236,7 +236,7 @@ local_costmap:
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
         cost_scaling_factor: 4.0
-        inflation_radius: 0.45  # > circumscribed radius (0.28 m)
+        inflation_radius: 0.45  # > circumscribed radius (0.26 m)
 
 global_costmap:
   global_costmap:
@@ -246,7 +246,7 @@ global_costmap:
       global_frame: map
       robot_base_frame: base_footprint
       use_sim_time: True
-      footprint: "[ [0.21, 0.185], [0.21, -0.185], [-0.21, -0.185], [-0.21, 0.185] ]"
+      footprint: "[ [0.195, 0.17], [0.195, -0.17], [-0.195, -0.17], [-0.195, 0.17] ]"
       resolution: 0.05
       track_unknown_space: true
       
@@ -272,7 +272,7 @@ global_costmap:
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
         cost_scaling_factor: 4.0
-        inflation_radius: 0.45  # > circumscribed radius (0.28 m)
+        inflation_radius: 0.45  # > circumscribed radius (0.26 m)
 
 smoother_server:
   ros__parameters:

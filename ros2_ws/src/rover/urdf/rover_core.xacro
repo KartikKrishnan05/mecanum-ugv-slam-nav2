@@ -1,6 +1,7 @@
 <?xml version="1.0"?>
 <!--
-  Four-wheel mecanum UGV, built only from primitives (no external meshes).
+  Four-wheel mecanum UGV modelled on the omnidrive_car kit. Dimensions were read off
+  the assembly video, so expect a few mm of error. Meshes: tools/generate_meshes.py.
 
   Frames:  base_footprint (ground) -> base_link (wheel-axle height).
   REP 103: x forward, y left, z up.
@@ -12,26 +13,71 @@
 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" xmlns:gz="http://gazebosim.org/schema">
 
-    <xacro:property name="wheel_radius" value="0.05"/>
-    <xacro:property name="wheel_width" value="0.045"/>
-    <xacro:property name="wheel_mass" value="0.35"/>
-    <xacro:property name="half_wheelbase" value="0.15"/>
-    <xacro:property name="half_track" value="0.13"/>
+    <!-- "black" or "silver": the two finishes the kit comes in -->
+    <xacro:property name="finish" value="black"/>
 
-    <!-- Rollers are decorative: physics uses a sphere + directional friction. -->
-    <xacro:property name="n_rollers" value="9"/>
-    <xacro:property name="roller_radius" value="0.011"/>
+    <xacro:property name="wheel_radius" value="0.0485"/>
+    <xacro:property name="wheel_width" value="0.046"/>
+    <xacro:property name="wheel_mass" value="0.25"/>
+    <xacro:property name="half_wheelbase" value="0.138"/>
+    <xacro:property name="half_track" value="0.118"/>
 
-    <xacro:property name="chassis_mass" value="4.0"/>
-    <xacro:property name="chassis_l" value="0.38"/>
+    <!-- Chassis plate: 350 x 165 mm, with a 160 x 250 mm centre section -->
+    <xacro:property name="plate_z" value="0.028"/>  <!-- above the axles -->
+    <xacro:property name="chassis_mass" value="2.5"/>
+    <xacro:property name="chassis_l" value="0.35"/>
     <xacro:property name="chassis_w" value="0.18"/>
     <xacro:property name="chassis_h" value="0.06"/>
 
-    <material name="aluminium"><color rgba="0.75 0.76 0.78 1"/></material>
-    <material name="dark"><color rgba="0.10 0.10 0.11 1"/></material>
-    <material name="rubber"><color rgba="0.04 0.04 0.04 1"/></material>
-    <material name="steel"><color rgba="0.45 0.46 0.48 1"/></material>
+    <material name="black"><color rgba="0.07 0.07 0.075 1"/></material>
+    <material name="silver"><color rgba="0.78 0.79 0.80 1"/></material>
+    <material name="gloss_black"><color rgba="0.02 0.02 0.025 1"/></material>
+    <material name="rubber"><color rgba="0.10 0.10 0.10 1"/></material>
+    <material name="gunmetal"><color rgba="0.30 0.29 0.28 1"/></material>
+    <material name="steel"><color rgba="0.68 0.69 0.70 1"/></material>
+    <material name="white"><color rgba="0.92 0.92 0.90 1"/></material>
+    <material name="blue"><color rgba="0.05 0.25 0.60 1"/></material>
     <material name="accent"><color rgba="0.95 0.45 0.05 1"/></material>
+
+    <xacro:macro name="mesh_visual" params="mesh material z:=0">
+        <visual>
+            <origin xyz="0 0 ${z}"/>
+            <geometry><mesh filename="package://rover/meshes/${mesh}.stl"/></geometry>
+            <material name="${material}"/>
+        </visual>
+    </xacro:macro>
+    <xacro:macro name="box_visual" params="xyz size material">
+        <visual>
+            <origin xyz="${xyz}"/>
+            <geometry><box size="${size}"/></geometry>
+            <material name="${material}"/>
+        </visual>
+    </xacro:macro>
+    <xacro:macro name="cyl_visual" params="xyz r l material rpy:='0 0 0'">
+        <visual>
+            <origin xyz="${xyz}" rpy="${rpy}"/>
+            <geometry><cylinder radius="${r}" length="${l}"/></geometry>
+            <material name="${material}"/>
+        </visual>
+    </xacro:macro>
+
+    <!-- JGB37-520 gear motor with encoder, its L-bracket and bolts.
+         sx, sy = +1/-1 select the corner. -->
+    <xacro:macro name="motor" params="sx sy">
+        <xacro:property name="mx" value="${sx*half_wheelbase}"/>
+        <xacro:property name="turn" value="${pi/2} 0 0"/>
+        <xacro:cyl_visual xyz="${mx} ${sy*0.090} 0" rpy="${turn}" r="0.006" l="0.018" material="steel"/>
+        <xacro:box_visual xyz="${mx} ${sy*0.0810} 0.0045" size="0.038 0.003 0.044" material="black"/>
+        <xacro:box_visual xyz="${mx} ${sy*0.0665} 0.0250" size="0.038 0.029 0.003" material="black"/>
+        <xacro:cyl_visual xyz="${mx} ${sy*0.0675} 0.005" rpy="${turn}" r="0.0185" l="0.024" material="steel"/>
+        <xacro:cyl_visual xyz="${mx} ${sy*0.0445} 0.005" rpy="${turn}" r="0.0165" l="0.022" material="steel"/>
+        <xacro:cyl_visual xyz="${mx} ${sy*0.0310} 0.005" rpy="${turn}" r="0.0165" l="0.005" material="gloss_black"/>
+        <xacro:box_visual xyz="${mx} ${sy*0.0270} -0.005" size="0.015 0.006 0.006" material="white"/>
+        <xacro:cyl_visual xyz="${mx - 0.012} ${sy*0.058} ${plate_z + 0.003}" r="0.003" l="0.003" material="steel"/>
+        <xacro:cyl_visual xyz="${mx + 0.012} ${sy*0.058} ${plate_z + 0.003}" r="0.003" l="0.003" material="steel"/>
+        <xacro:cyl_visual xyz="${mx - 0.012} ${sy*0.074} ${plate_z + 0.003}" r="0.003" l="0.003" material="steel"/>
+        <xacro:cyl_visual xyz="${mx + 0.012} ${sy*0.074} ${plate_z + 0.003}" r="0.003" l="0.003" material="steel"/>
+    </xacro:macro>
 
     <link name="base_footprint"/>
 
@@ -42,61 +88,32 @@
     </joint>
 
     <link name="base_link">
-        <!-- Top plate: long and narrow, with a wide section between the wheels -->
-        <visual>
-            <origin xyz="0 0 0.045"/>
-            <geometry><box size="${chassis_l} ${chassis_w} 0.004"/></geometry>
-            <material name="aluminium"/>
-        </visual>
-        <visual>
-            <origin xyz="0 0 0.045"/>
-            <geometry><box size="0.16 0.28 0.004"/></geometry>
-            <material name="aluminium"/>
-        </visual>
-        <!-- Side rails -->
-        <visual>
-            <origin xyz="0 0.07 0.0135"/>
-            <geometry><box size="0.36 0.02 0.059"/></geometry>
-            <material name="aluminium"/>
-        </visual>
-        <visual>
-            <origin xyz="0 -0.07 0.0135"/>
-            <geometry><box size="0.36 0.02 0.059"/></geometry>
-            <material name="aluminium"/>
-        </visual>
-        <!-- Gear motors -->
-        <xacro:macro name="motor_visual" params="x y">
-            <visual>
-                <origin xyz="${x} ${y} 0" rpy="${pi/2} 0 0"/>
-                <geometry><cylinder radius="0.0185" length="0.075"/></geometry>
-                <material name="steel"/>
-            </visual>
-        </xacro:macro>
-        <xacro:motor_visual x="${half_wheelbase}" y="0.07"/>
-        <xacro:motor_visual x="${half_wheelbase}" y="-0.07"/>
-        <xacro:motor_visual x="${-half_wheelbase}" y="0.07"/>
-        <xacro:motor_visual x="${-half_wheelbase}" y="-0.07"/>
-        <!-- Electronics box and LiDAR mast -->
-        <visual>
-            <origin xyz="0 0 0.067"/>
-            <geometry><box size="0.18 0.12 0.040"/></geometry>
-            <material name="dark"/>
-        </visual>
-        <visual>
-            <origin xyz="0 0 0.0985"/>
-            <geometry><cylinder radius="0.03" length="0.023"/></geometry>
-            <material name="dark"/>
-        </visual>
-        <!-- Orange front bumper: marks the front, since it drives any direction -->
-        <visual>
-            <origin xyz="0.195 0 0.035"/>
-            <geometry><box size="0.012 ${chassis_w} 0.03"/></geometry>
-            <material name="accent"/>
-        </visual>
+        <xacro:mesh_visual mesh="chassis_plate" material="${finish}" z="${plate_z}"/>
+        <xacro:motor sx="${1}" sy="${1}"/>
+        <xacro:motor sx="${1}" sy="${-1}"/>
+        <xacro:motor sx="${-1}" sy="${1}"/>
+        <xacro:motor sx="${-1}" sy="${-1}"/>
+
+        <!-- UNO + motor shield, slung under the plate as in the kit -->
+        <xacro:box_visual xyz="0 -0.045 0.018" size="0.053 0.068 0.002" material="blue"/>
+        <xacro:box_visual xyz="0 -0.045 0.006" size="0.053 0.068 0.002" material="black"/>
+        <xacro:box_visual xyz="0 -0.045 0.012" size="0.040 0.060 0.010" material="gloss_black"/>
+
+        <!-- Not in the kit: LiDAR deck on standoffs, and a front marker -->
+        <xacro:cyl_visual xyz="0.03 0.03 0.0475" r="0.003" l="0.036" material="steel"/>
+        <xacro:cyl_visual xyz="0.03 -0.03 0.0475" r="0.003" l="0.036" material="steel"/>
+        <xacro:cyl_visual xyz="-0.03 0.03 0.0475" r="0.003" l="0.036" material="steel"/>
+        <xacro:cyl_visual xyz="-0.03 -0.03 0.0475" r="0.003" l="0.036" material="steel"/>
+        <xacro:box_visual xyz="0 0 0.067" size="0.08 0.08 0.003" material="${finish}"/>
+        <xacro:box_visual xyz="0.168 0 ${plate_z + 0.002}" size="0.008 0.05 0.002" material="accent"/>
 
         <collision>
-            <origin xyz="0 0 0.035"/>
-            <geometry><box size="0.40 ${chassis_w} 0.11"/></geometry>
+            <origin xyz="0 0 0.005"/>
+            <geometry><box size="0.35 0.165 0.05"/></geometry>
+        </collision>
+        <collision>
+            <origin xyz="0 0 ${plate_z}"/>
+            <geometry><box size="0.16 0.25 0.004"/></geometry>
         </collision>
         <inertial>
             <origin xyz="0 0 0.01"/>
@@ -108,38 +125,15 @@
         </inertial>
     </link>
 
-    <!-- One roller, then recurse. Its axis sits at 45 deg to the axle:
-         direction (cos(phi), s, -sin(phi)) / sqrt(2). -->
-    <xacro:macro name="rollers" params="i s">
-        <xacro:property name="phi" value="${2*pi*i/n_rollers}"/>
-        <xacro:property name="rc" value="${wheel_radius - roller_radius}"/>
-        <xacro:property name="rp" value="${acos(-sin(phi)/sqrt(2))}"/>
-        <xacro:property name="ry" value="${atan2(s, cos(phi))}"/>
-        <visual>
-            <origin xyz="${rc*sin(phi)} 0 ${rc*cos(phi)}" rpy="0 ${rp} ${ry}"/>
-            <geometry><cylinder radius="${roller_radius}" length="0.028"/></geometry>
-            <material name="rubber"/>
-        </visual>
-        <visual>
-            <origin xyz="${rc*sin(phi)} 0 ${rc*cos(phi)}" rpy="0 ${rp} ${ry}"/>
-            <geometry><cylinder radius="0.006" length="0.055"/></geometry>
-            <material name="steel"/>
-        </visual>
-        <xacro:if value="${i > 1}">
-            <xacro:rollers i="${i - 1}" s="${s}"/>
-        </xacro:if>
-    </xacro:macro>
-
     <!-- s = +1 for front-left / rear-right, -1 for front-right / rear-left.
          The ground-contact roller axis is then (1, -s, 0) in the robot frame. -->
     <xacro:macro name="mecanum_wheel" params="prefix x y s">
         <link name="${prefix}_wheel">
-            <visual>
-                <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
-                <geometry><cylinder radius="0.028" length="${wheel_width}"/></geometry>
-                <material name="steel"/>
-            </visual>
-            <xacro:rollers i="${n_rollers}" s="${s}"/>
+            <xacro:property name="hand" value="${'a' if s > 0 else 'b'}"/>
+            <xacro:mesh_visual mesh="wheel_rollers_${hand}" material="rubber"/>
+            <xacro:mesh_visual mesh="wheel_frame_${hand}" material="gloss_black"/>
+            <xacro:mesh_visual mesh="wheel_caps_${hand}" material="white"/>
+            <xacro:mesh_visual mesh="wheel_hub" material="gunmetal"/>
             <collision>
                 <geometry><sphere radius="${wheel_radius}"/></geometry>
             </collision>
@@ -157,7 +151,7 @@
             <child link="${prefix}_wheel"/>
             <origin xyz="${x} ${y} 0" rpy="0 0 0"/>
             <axis xyz="0 1 0"/>
-            <limit effort="20" velocity="40"/>
+            <limit effort="1.0" velocity="35"/>
             <dynamics damping="0.005" friction="0"/>
         </joint>
 
