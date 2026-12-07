@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" xmlns:gz="http://gazebosim.org/schema" name="rover_mecanum">
+
+    <xacro:include filename="rover_core.xacro" />
+    <xacro:include filename="lidar.xacro" />
+
+    <xacro:lidar_sensor parent_link="base_link" x="0" y="0" z="0.11" />
+
+</robot>

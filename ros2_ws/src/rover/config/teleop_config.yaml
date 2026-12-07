@@ -1,0 +1,16 @@
+/**:
+  ros__parameters:
+    # Top speeds at full stick / fully stepped-up keys (m/s, m/s, m/s, rad/s)
+    forward_limit: 0.65
+    backward_limit: 0.4
+    strafe_limit: 0.4
+    rotate_limit: 1.0
+
+    # Joystick only
+    joy_dev: "/dev/input/js0"
+    max_joystick_value: 32767.0
+    deadzone: 0.08
+    # Axis numbers differ between gamepads; check yours with `jstest /dev/input/js0`
+    axis_forward: 1   # left stick, vertical
+    axis_strafe: 0    # left stick, horizontal
+    axis_rotate: 2    # right stick, horizontal (3 on many Xbox-style pads)
