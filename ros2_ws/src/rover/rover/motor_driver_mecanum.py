@@ -84,6 +84,7 @@ class MecanumMotorDriver(Node):
                 ("half_track", 0.118),
                 ("max_wheel_speed", 34.9),
                 ("cmd_timeout", 0.5),
+                ("axis_sign", [1, 1, 1]),
                 ("wheel_sign", [1, 1, 1, 1]),
                 ("i2c_bus", 1),
                 ("i2c_address", 0x60),
@@ -124,10 +125,11 @@ class MecanumMotorDriver(Node):
     def callback(self, msg):
         """Translate a Twist into four wheel outputs."""
         self.last_cmd = self.get_clock().now()
+        sx, sy, sw = self.p("axis_sign")
         wheels = mecanum_inverse_kinematics(
-            msg.linear.x,
-            msg.linear.y,
-            msg.angular.z,
+            sx * msg.linear.x,
+            sy * msg.linear.y,
+            sw * msg.angular.z,
             self.p("wheel_radius"),
             self.p("half_wheelbase") + self.p("half_track"),
         )
