@@ -8,7 +8,8 @@
     half_track: 0.118       # m
     # Wheel speed at full output (rad/s). JGB37-520 at 12 V: 34.9 (333 rpm, 1:30)
     # or 11.5 (110 rpm, 1:90). Too high drives slowly; too low overspeeds.
-    max_wheel_speed: 34.9
+    # 11.5 assumes 110 rpm motors, not confirmed yet: test with the wheels in the air.
+    max_wheel_speed: 11.5
 
     # Stop all wheels if no command arrives for this long (s).
     cmd_timeout: 0.5
