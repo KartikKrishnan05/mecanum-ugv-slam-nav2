@@ -13,7 +13,7 @@ set -x -e
 
 # --- Configuration Logic based on Hostname ---
 
-if [ "$HOSTNAME" = "rover-robot" ]; then
+if [ "$HOSTNAME" = "rover-robot" ] || [ "$ROVER_HW" = "1" ]; then
     echo ">>> Hardware Setup Detected (rover-robot)"
     
     # 1. Hardware Base Image

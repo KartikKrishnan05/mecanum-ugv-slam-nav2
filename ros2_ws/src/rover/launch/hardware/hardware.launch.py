@@ -6,6 +6,7 @@ from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import Command, LaunchConfiguration, PythonExpression
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 
 from launch import LaunchDescription
 
@@ -37,7 +38,10 @@ def generate_launch_description() -> LaunchDescription:
         parameters=[
             {
                 "use_sim_time": use_sim_time,
-                "robot_description": Command(["xacro ", xacro_path]),
+                # str: stop launch_ros from parsing the XML as YAML
+                "robot_description": ParameterValue(
+                    Command(["xacro ", xacro_path]), value_type=str
+                ),
             }
         ],
     )

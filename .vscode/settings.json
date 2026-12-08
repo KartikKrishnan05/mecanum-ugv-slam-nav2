@@ -73,7 +73,7 @@
         "ros2_ws/src/rover/test/*",
     
     ],
-    "ros.distro": "humble",
+    "ros.distro": "jazzy",
     "cmake.ignoreCMakeListsMissing": true,
     "ROS2.distro": "jazzy",
     "python.autoComplete.extraPaths": [

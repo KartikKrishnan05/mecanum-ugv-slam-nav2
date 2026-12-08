@@ -4,14 +4,30 @@ A ROS 2 stack for a four-wheel **mecanum** (omnidirectional) ground robot: Gazeb
 simulation, SLAM mapping, Nav2 navigation, teleop, autonomous frontier exploration
 and WiFi heatmapping, plus a driver for real hardware.
 
-**ROS 2 Jazzy** • **Gazebo Harmonic** • runs in Docker on Ubuntu
+**ROS 2 Jazzy** • **Gazebo Harmonic** • Ubuntu 24.04, natively or in Docker
 
 It is the holonomic sibling of
 [ackermann-rover-slam-nav2](https://github.com/KartikKrishnan05/ackermann-rover-slam-nav2).
 
-> **Status:** ported from the Ackermann rover; not yet run in Gazebo or on hardware.
+> **Status:** simulation works. The hardware stack has been tested against an emulated
+> motor board and LiDAR, not yet on a real robot.
 
-## Quick start (Ubuntu)
+## Quick start: native Ubuntu 24.04
+
+For the simulation and the real robot. Installs ROS 2 Jazzy if needed, all
+dependencies, and builds the workspace:
+
+```bash
+git clone https://github.com/KartikKrishnan05/mecanum-ugv-slam-nav2.git
+cd mecanum-ugv-slam-nav2
+./install.sh
+source ros2_ws/install/setup.bash        # in every new terminal
+ros2 launch rover simulation.launch.py nav2:=False
+```
+
+Use either this or Docker for a given checkout: the two builds share `ros2_ws/build`.
+
+## Quick start: Docker
 
 Needs [Docker Engine](https://docs.docker.com/engine/install/ubuntu/), with your user
 in the `docker` group. ROS and Gazebo are installed inside the image.
@@ -129,7 +145,13 @@ rear_left   = (vx + vy - L*wz) / r      rear_right  = (vx - vy + L*wz) / r
 5. If your geometry differs, also update `urdf/rover_core.xacro`,
    `config/ros2_controllers.yaml` and the footprints in `config/nav2_*.yaml`.
 
-`build.sh` and `run.sh` enable device passthrough when the hostname is `rover-robot`.
+Natively, `install.sh` grants access to the LiDAR, motor board and gamepad (log out and
+back in once). With Docker, `build.sh` and `run.sh` enable device passthrough when the
+hostname is `rover-robot`, or with `ROVER_HW=1 ./build.sh` / `ROVER_HW=1 ./run.sh`.
+
+> `i2c_bus: 1` is right for a Jetson or Raspberry Pi. On a PC that bus belongs to the
+> machine itself: find your USB-I²C adapter with `i2cdetect -l` **before** starting the
+> motor driver.
 
 ```bash
 ros2 launch rover twist_mux.launch.py                  # shell 1
@@ -154,7 +176,7 @@ shell (`docker exec -it mecanum-ugv-container bash`) and run **one** of:
 
 ```bash
 # Option A — Nav2 map_saver: writes the .pgm + .yaml pair used for nav/AMCL mode.
-ros2 run nav2_map_server map_saver_cli -f ~/my_map
+ros2 run nav2_map_server map_saver_cli -f ~/my_map --ros-args -p save_map_timeout:=20.0
 # produces ~/my_map.pgm and ~/my_map.yaml
 
 # Option B — SLAM Toolbox serialization: also writes a .posegraph + .data pair

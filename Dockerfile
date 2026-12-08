@@ -87,15 +87,15 @@ RUN apt-get update && apt-get install -y \
     rm -rf /var/lib/apt/lists/*
 
 
-RUN pip install --break-system-packages \
-    adafruit-circuitpython-servokit \
-    Jetson.GPIO \
-    PCA9685-driver \
-    # --- WiFi Signal Mapper Python Dependencies ---
-    pandas \
-    matplotlib \
-    scipy \
-    pyyaml
+# Python libraries come from apt: pip would pull NumPy 2, which cannot replace
+# Ubuntu's NumPy 1.26 that ROS is built against.
+RUN apt-get update && apt-get install -y \
+    python3-pandas \
+    python3-matplotlib \
+    python3-scipy \
+    python3-yaml \
+    python3-smbus && \
+    rm -rf /var/lib/apt/lists/*
 
 WORKDIR /
 

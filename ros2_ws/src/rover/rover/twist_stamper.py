@@ -17,6 +17,7 @@ stamped messages to verify command freshness.
 
 import rclpy
 from geometry_msgs.msg import Twist, TwistStamped
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 
 
@@ -85,13 +86,13 @@ def main(args=None):
     try:
         node = TwistStamper()
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
         # Clean up and shutdown
         if "node" in locals():
             node.destroy_node()
-        rclpy.shutdown()
+        rclpy.try_shutdown()
 
 
 if __name__ == "__main__":

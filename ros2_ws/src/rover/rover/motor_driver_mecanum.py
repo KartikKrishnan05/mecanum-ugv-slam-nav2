@@ -6,8 +6,11 @@ Supports brushed DC motors behind an H-bridge shield ("hbridge") and reversible
 RC speed controllers ("esc"). See config/motor_driver_config.yaml.
 """
 
+import time
+
 import rclpy
 from geometry_msgs.msg import Twist
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 
 ESC_FREQUENCY = 50  # Hz
@@ -32,6 +35,39 @@ def normalise(wheels, max_speed):
     """Scale to [-1, 1]. Over-speed shrinks all wheels, keeping the direction."""
     scale = max(max_speed, max(abs(w) for w in wheels))
     return [w / scale for w in wheels]
+
+
+class PCA9685:
+    """16-channel, 12-bit PWM chip, via Ubuntu's python3-smbus."""
+
+    MODE1 = 0x00
+    LED0 = 0x06
+    PRE_SCALE = 0xFE
+    SLEEP = 0x10
+    AUTO_INCREMENT = 0x20
+    CLOCK = 25e6  # Hz
+
+    def __init__(self, bus, address):
+        # Imported here so the kinematics above can be used without the hardware.
+        from smbus import SMBus
+
+        self.bus = SMBus(bus)
+        self.address = address
+
+    def set_pwm_frequency(self, freq):
+        """Set the frequency (24-1526 Hz) shared by all channels."""
+        # The prescaler can only be written while the oscillator sleeps.
+        self.bus.write_byte_data(self.address, self.MODE1, self.SLEEP)
+        prescale = round(self.CLOCK / (4096 * freq)) - 1
+        self.bus.write_byte_data(self.address, self.PRE_SCALE, prescale)
+        self.bus.write_byte_data(self.address, self.MODE1, self.AUTO_INCREMENT)
+        time.sleep(0.001)  # oscillator start-up
+
+    def set_pwm(self, channel, value):
+        """Set a channel's on-time (0-4095)."""
+        self.bus.write_i2c_block_data(
+            self.address, self.LED0 + 4 * channel, [0, 0, value & 0xFF, value >> 8]
+        )
 
 
 class MecanumMotorDriver(Node):
@@ -69,10 +105,7 @@ class MecanumMotorDriver(Node):
         if self.mode not in ("hbridge", "esc"):
             raise ValueError(f"output_mode must be 'hbridge' or 'esc', got {self.mode}")
 
-        # Imported here so the kinematics above can be used without the hardware.
-        from pca9685_driver import Device  # type: ignore
-
-        self.device = Device(self.p("i2c_address"), self.p("i2c_bus"))
+        self.device = PCA9685(self.p("i2c_bus"), self.p("i2c_address"))
         self.device.set_pwm_frequency(
             ESC_FREQUENCY if self.mode == "esc" else self.p("pwm_frequency")
         )
@@ -155,7 +188,7 @@ def main(args=None):
     node = MecanumMotorDriver()
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
         node.stop_motors()

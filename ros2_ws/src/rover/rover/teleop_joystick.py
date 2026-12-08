@@ -10,6 +10,7 @@ import struct
 
 import rclpy
 from geometry_msgs.msg import Twist
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 
 EVENT_SIZE = 8
@@ -112,7 +113,7 @@ def main(args=None):
     node = JoystickTeleop()
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
         if rclpy.ok():

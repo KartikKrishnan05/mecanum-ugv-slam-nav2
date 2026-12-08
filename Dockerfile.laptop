@@ -22,6 +22,6 @@ WORKDIR /home/dockeruser
 
 # Setup ROS environment
 RUN echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc && \
-    echo "export ROS_DOMAIN_ID=0" >> ~/.bashrc && \
+    echo "export ROS_DOMAIN_ID=0" >> ~/.bashrc
 
 CMD ["bash"]

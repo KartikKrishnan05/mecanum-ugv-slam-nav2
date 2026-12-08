@@ -21,7 +21,7 @@ HW_ARGS=""
 
 
 # --- Hardware Specific Flags (rover-robot) ---
-if [ "$HOSTNAME" = "rover-robot" ]; then
+if [ "$HOSTNAME" = "rover-robot" ] || [ "$ROVER_HW" = "1" ]; then
     echo ">>> Hardware Setup Detected (rover-robot)"
     
     # Ensure I2C permissions on the host/container bridge
@@ -44,20 +44,36 @@ if [ "$HOSTNAME" = "rover-robot" ]; then
     GPIO_DEV=""
     [ -e /dev/gpiochip0 ] && GPIO_DEV="--device=/dev/gpiochip0"
 
-    HW_ARGS="--runtime nvidia \
-             --privileged \
-             --gpus all \
-             --device=/dev/ttyUSB0 \
+    if [ -e /dev/ttyUSB0 ]; then
+        LIDAR_DEV="--device=/dev/ttyUSB0"
+    else
+        echo ">>> WARNING: No LiDAR detected at /dev/ttyUSB0!"
+    fi
+
+    # /etc/timezone is not present on every Ubuntu 24.04 install
+    TZ_ARGS=""
+    for f in /etc/localtime /etc/timezone; do
+        [ -e $f ] && TZ_ARGS="$TZ_ARGS --mount type=bind,src=$f,dst=$f,readonly"
+    done
+
+    HW_ARGS="--privileged \
+             $LIDAR_DEV \
              $JS_DEV \
              $I2C_DEV \
              $GPIO_DEV \
              --group-add dialout \
              --group-add input \
              --group-add 997 \
-             --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
-             --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly"
+             $TZ_ARGS"
 else
     echo ">>> Simulation/Laptop Setup Detected"
+fi
+
+# X11 cookie: absent on Wayland/headless hosts, where `xhost +local:docker` suffices
+XAUTH_FILE="${XAUTHORITY:-$HOME/.Xauthority}"
+XAUTH_ARGS=""
+if [ -f "$XAUTH_FILE" ]; then
+    XAUTH_ARGS="--mount type=bind,src=$XAUTH_FILE,dst=/home/dockeruser/.Xauthority"
 fi
 
 set -x
@@ -70,7 +86,7 @@ docker run -d -it \
     --ipc=host \
     --mount type=bind,src=$ROS_WS_LOCAL,dst=$ROS_WS_CONTAINER \
     --mount type=bind,src=/tmp/.X11-unix/,dst=/tmp/.X11-unix \
-    --mount type=bind,src=$HOME/.Xauthority,dst=/home/dockeruser/.Xauthority \
+    $XAUTH_ARGS \
     --mount type=bind,src=$XDG_RUNTIME_DIR_HOST,dst=$XDG_RUNTIME_DIR_HOST \
     --env XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR_HOST \
     --env DISPLAY=$DISPLAY \

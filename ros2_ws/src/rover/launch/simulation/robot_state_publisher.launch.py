@@ -19,6 +19,7 @@ from ament_index_python.packages import get_package_share_directory
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import Command, LaunchConfiguration
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 
 from launch import LaunchDescription
 
@@ -54,7 +55,11 @@ def generate_launch_description():
     # ``Command`` executes the shell command ``xacro <path>`` and substitutes
     # the resulting XML into the ``robot_description`` parameter.
     # -----------------------------------------------------------------
-    robot_description_config = Command(["xacro ", xacro_path])
+    # ``value_type=str`` stops launch_ros from parsing the XML as YAML, which fails
+    # as soon as the URDF contains ": " (e.g. in a comment).
+    robot_description_config = ParameterValue(
+        Command(["xacro ", xacro_path]), value_type=str
+    )
 
     # -----------------------------------------------------------------
     # Assemble the launch description:

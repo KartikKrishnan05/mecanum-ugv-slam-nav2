@@ -3,6 +3,7 @@
 Node capturing keyboard input for velocity commands.
 """
 
+import os
 import select
 import sys
 import termios
@@ -10,6 +11,7 @@ import tty
 
 import rclpy
 from geometry_msgs.msg import Twist
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 
 # Constants
@@ -57,7 +59,8 @@ class KeyboardTeleop(Node):
         """Read single character without newline."""
         tty.setraw(sys.stdin.fileno())
         rlist, _, _ = select.select([sys.stdin], [], [], 0.1)
-        key = sys.stdin.read(1) if rlist else None
+        # os.read, not stdin.read: Python's buffering would delay the stop key
+        key = os.read(sys.stdin.fileno(), 1).decode(errors="ignore") if rlist else None
         termios.tcsetattr(sys.stdin, termios.TCSADRAIN, self.settings)
         return key
 
@@ -108,13 +111,14 @@ def main(args=None):
     node = KeyboardTeleop()
     try:
         rclpy.spin(node)
-    except (KeyboardInterrupt, SystemExit):
+    except (KeyboardInterrupt, SystemExit, ExternalShutdownException):
         pass
     finally:
-        node.stop_robot()
-        node.destroy_node()
-        rclpy.shutdown()
         termios.tcsetattr(sys.stdin, termios.TCSADRAIN, node.settings)
+        if rclpy.ok():  # cannot publish once a signal has shut ROS down
+            node.stop_robot()
+        node.destroy_node()
+        rclpy.try_shutdown()
 
 
 if __name__ == "__main__":
