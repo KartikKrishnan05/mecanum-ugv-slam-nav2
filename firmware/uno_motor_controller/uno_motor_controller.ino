@@ -20,9 +20,9 @@ const unsigned long SILENT_MS = 1000;
 // 10000 rpm with either gearbox, with 11 pulses per turn, counted on both edges.
 const float FULL_SPEED_COUNTS = 10000.0 / 60 * 11 * 2;
 
-const float MIN_DUTY = 0.15;  // smallest duty that turns a wheel
+const float MIN_DUTY = 0.25;  // smallest duty that turns a wheel
 const float KP = 0.2;         // encoder correction: duty per unit of speed error
-const float KI = 1.0;         // ... and per second of it
+const float KI = 2.0;         // ... and per second of it
 const float MAX_TRIM = 0.25;  // most the encoders may add to or take from the duty
 
 // --- Motor shield: PCA9685 PWM chip, two channels per motor ---
@@ -83,8 +83,9 @@ bool setMotor(uint8_t i, float duty) {  // -1..1
 }
 
 bool startShield() {
-  // The frequency can only be set while the chip sleeps. 5 = 1 kHz.
-  if (!writeRegister(0x00, 0x10) || !writeRegister(0xFE, 5)) return false;
+  // The frequency can only be set while the chip sleeps. 60 = 100 Hz:
+  // at 1 kHz these motors whine and have little torque at low speed.
+  if (!writeRegister(0x00, 0x10) || !writeRegister(0xFE, 60)) return false;
   for (uint8_t i = 0; i < 4; i++)
     if (!setMotor(i, 0)) return false;
   if (!writeRegister(0x00, 0x20)) return false;
