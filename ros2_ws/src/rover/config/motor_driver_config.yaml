@@ -20,16 +20,21 @@
     # Flip a wheel that spins the wrong way: 1 or -1
     wheel_sign: [1, 1, 1, 1]
 
-    # --- PCA9685 ---
+    # "uno":     Arduino UNO + motor shield over USB, running firmware/uno_motor_controller
+    # "hbridge": PCA9685 wired straight to the computer: 4 brushed DC motors
+    # "esc":     the same, with 4 reversible RC speed controllers
+    output_mode: "uno"
+
+    # --- uno mode ---
+    uno_port: "/dev/mecanum_uno"
+    uno_motors: [1, 4, 2, 3]  # shield motor port (M1-M4) of each wheel
+
+    # --- PCA9685 (hbridge and esc modes) ---
     i2c_bus: 7  # Jetson Orin Nano header pins 3 (SDA) and 5 (SCL)
     # 0x60 = QGPMaker/Adafruit-style motor shield. The old ESC board was 0x42.
     i2c_address: 0x60
 
-    # "hbridge": 4 brushed DC motors, two PWM inputs each
-    # "esc":     4 reversible RC speed controllers, one servo-pulse channel each
-    output_mode: "hbridge"
-
-    # --- hbridge mode ---
+    # --- hbridge mode: two PWM inputs per motor ---
     # Defaults: QGPMaker shield with M1=front-left, M2=rear-left, M3=rear-right, M4=front-right
     in1_channels: [8, 13, 10, 15]
     in2_channels: [9, 12, 11, 14]

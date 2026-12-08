@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Mecanum motor driver: turns Twist commands into four wheel outputs (PCA9685).
+Mecanum motor driver: turns Twist commands into four wheel outputs.
 
-Supports brushed DC motors behind an H-bridge shield ("hbridge") and reversible
-RC speed controllers ("esc"). See config/motor_driver_config.yaml.
+Drives an Arduino UNO over USB ("uno"), or a PCA9685 directly over I2C: brushed DC
+motors behind an H-bridge shield ("hbridge") or reversible RC speed controllers ("esc").
+See config/motor_driver_config.yaml.
 """
 
 import time
@@ -89,6 +90,8 @@ class MecanumMotorDriver(Node):
                 ("i2c_bus", 1),
                 ("i2c_address", 0x60),
                 ("output_mode", "hbridge"),
+                ("uno_port", "/dev/mecanum_uno"),
+                ("uno_motors", [1, 4, 2, 3]),
                 ("in1_channels", [8, 13, 10, 15]),
                 ("in2_channels", [9, 12, 11, 14]),
                 ("pwm_frequency", 1000),
@@ -103,20 +106,28 @@ class MecanumMotorDriver(Node):
         )
 
         self.mode = self.p("output_mode")
-        if self.mode not in ("hbridge", "esc"):
-            raise ValueError(f"output_mode must be 'hbridge' or 'esc', got {self.mode}")
+        if self.mode not in ("uno", "hbridge", "esc"):
+            raise ValueError(
+                f"output_mode must be 'uno', 'hbridge' or 'esc', got {self.mode}"
+            )
 
-        self.device = PCA9685(self.p("i2c_bus"), self.p("i2c_address"))
-        self.device.set_pwm_frequency(
-            ESC_FREQUENCY if self.mode == "esc" else self.p("pwm_frequency")
-        )
+        if self.mode == "uno":
+            from rover.uno_link import UnoLink
+
+            self.uno = UnoLink(self.p("uno_port"), self.get_logger())
+        else:
+            self.device = PCA9685(self.p("i2c_bus"), self.p("i2c_address"))
+            self.device.set_pwm_frequency(
+                ESC_FREQUENCY if self.mode == "esc" else self.p("pwm_frequency")
+            )
 
         self.last_cmd = None  # None = currently stopped by the watchdog
+        self.outputs = [0.0] * 4
         self.stop_motors()
 
         self.create_subscription(Twist, "cmd_vel_mux", self.callback, 10)
         self.create_timer(0.05, self.watchdog)
-        self.get_logger().info(f"Mecanum motor driver ready ({self.mode})")
+        self.get_logger().info(f"Mecanum motor driver started ({self.mode})")
 
     def p(self, name):
         """Read a parameter value."""
@@ -137,15 +148,26 @@ class MecanumMotorDriver(Node):
 
     def watchdog(self):
         """Stop when commands dry up (twist_mux goes silent on timeout)."""
-        if self.last_cmd is None:
-            return
-        age = (self.get_clock().now() - self.last_cmd).nanoseconds / 1e9
-        if age > self.p("cmd_timeout"):
-            self.last_cmd = None
-            self.stop_motors()
+        if self.last_cmd is not None:
+            age = (self.get_clock().now() - self.last_cmd).nanoseconds / 1e9
+            if age > self.p("cmd_timeout"):
+                self.last_cmd = None
+                self.stop_motors()
+                return
+        if self.mode == "uno":
+            self.write(self.outputs)  # the UNO stops unless it keeps hearing from us
 
     def write(self, outputs):
         """Send normalised wheel outputs (-1..1) to the board."""
+        self.outputs = outputs
+        if self.mode == "uno":
+            motors = [0.0] * 4
+            for value, sign, motor in zip(
+                outputs, self.p("wheel_sign"), self.p("uno_motors")
+            ):
+                motors[motor - 1] = value * sign if abs(value) >= 0.01 else 0.0
+            self.uno.send(motors)
+            return
         for i, (value, sign) in enumerate(zip(outputs, self.p("wheel_sign"))):
             value *= sign
             if abs(value) < 0.01:

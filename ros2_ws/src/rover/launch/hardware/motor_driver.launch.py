@@ -1,5 +1,5 @@
 """
-Launch the mecanum motor driver (PCA9685, four wheels).
+Launch the mecanum motor driver (four wheels).
 """
 
 import os

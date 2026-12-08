@@ -50,7 +50,8 @@ def generate_launch_description() -> LaunchDescription:
     lidar_driver = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(pkg_rplidar, "launch", "rplidar_a3_launch.py")
-        )
+        ),
+        launch_arguments={"serial_port": LaunchConfiguration("serial_port")}.items(),
     )
 
     # 3. RF2O Laser Odometry
@@ -149,6 +150,8 @@ def generate_launch_description() -> LaunchDescription:
                     "'idle' = sensors+odometry only"
                 ),
             ),
+            # Fixed name from rplidar.rules: ttyUSB numbers can swap with the UNO's
+            DeclareLaunchArgument("serial_port", default_value="/dev/rplidar"),
             DeclareLaunchArgument(
                 "slam_params_file", default_value=default_slam_config
             ),

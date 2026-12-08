@@ -86,7 +86,7 @@ Nav2 controller -> cmd_vel_nav -> velocity_smoother -> collision_monitor -> cmd_
 teleop ----------> cmd_vel ----------------------------------------------------------------+-> twist_mux -> cmd_vel_mux
                                                                                            (teleop wins)
 cmd_vel_mux -> twist_stamper -> mecanum_drive_controller -> Gazebo wheels     (simulation)
-cmd_vel_mux -> motor_driver_mecanum -> PCA9685 -> 4 motors                    (hardware)
+cmd_vel_mux -> motor_driver_mecanum -> USB -> Arduino UNO -> 4 motors         (hardware)
 ```
 
 ### Robot model
@@ -137,10 +137,12 @@ rear_left   = (vx + vy - L*wz) / r      rear_right  = (vx - vy + L*wz) / r
 
 1. Mount the wheels so the rollers form an **X seen from above**. The wrong
    arrangement drives straight but will not strafe or rotate properly.
-2. Edit `config/motor_driver_config.yaml`: measured geometry, `output_mode`
-   (`hbridge` for brushed DC motors, `esc` for RC controllers) and channels. The
-   defaults assume a QGPMaker-style PCA9685 shield at `0x60` wired to I²C bus 7
-   (Jetson Orin Nano header pins 3 and 5).
+2. Stack the motor shield on the Arduino UNO, with the motors on M1 = front left,
+   M2 = rear left, M3 = rear right, M4 = front right and the encoders plugged in.
+   Connect the UNO to the computer by USB and the battery to the shield. With the battery
+   off, run `./firmware/flash.sh` once to upload the motor controller.
+   `config/motor_driver_config.yaml` has the geometry, and `output_mode` for driving a
+   PCA9685 over I²C instead (bus 7 = Jetson Orin Nano header pins 3 and 5).
 3. Test forward, strafe and rotate. Flip `wheel_sign` for any wheel spinning backwards,
    or `axis_sign` if a whole direction (e.g. forward/back) is reversed.
 4. Set the LiDAR position in `launch/hardware/hardware.launch.py`.
@@ -151,8 +153,9 @@ Natively, `install.sh` grants access to the LiDAR, motor board and gamepad (log 
 back in once). With Docker, `build.sh` and `run.sh` enable device passthrough when the
 hostname is `rover-robot`, or with `ROVER_HW=1 ./build.sh` / `ROVER_HW=1 ./run.sh`.
 
-> `i2c_bus: 7` is right for a Jetson Orin Nano; a Raspberry Pi uses 1. On a PC such a bus belongs to the
-> machine itself: find your USB-I²C adapter with `i2cdetect -l` **before** starting the
+> Without the UNO, `i2c_bus: 7` is right for a Jetson Orin Nano; a Raspberry Pi uses 1.
+> On a PC such a bus belongs to the machine itself: find your USB-I²C adapter with
+> `i2cdetect -l` **before** starting the
 > motor driver.
 
 ```bash

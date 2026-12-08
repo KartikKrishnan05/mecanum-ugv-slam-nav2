@@ -31,15 +31,17 @@ rosdep update
 rosdep install --from-paths ros2_ws/src --ignore-src --rosdistro jazzy -y -r || true
 rosdep check --from-paths ros2_ws/src --ignore-src --rosdistro jazzy
 
-# Robot devices: LiDAR (dialout), motor board (i2c), gamepad (input)
+# Robot devices: LiDAR and motor UNO (dialout), direct motor board (i2c), gamepad (input)
 user=$(id -un)
 for group in dialout i2c input; do
     sudo groupadd -f -r $group
     sudo usermod -aG $group "$user"
 done
 if [ -d /etc/udev/rules.d ]; then
-    sudo cp ros2_ws/src/rplidar_ros/scripts/rplidar.rules /etc/udev/rules.d/
+    sudo cp ros2_ws/src/rplidar_ros/scripts/rplidar.rules firmware/99-mecanum-uno.rules \
+        /etc/udev/rules.d/
     sudo udevadm control --reload 2> /dev/null || true
+    sudo udevadm trigger --subsystem-match=tty 2> /dev/null || true
 fi
 
 # A build made inside Docker records /workspace paths, which breaks this one.
