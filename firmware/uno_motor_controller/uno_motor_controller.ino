@@ -21,9 +21,10 @@ const unsigned long SILENT_MS = 1000;
 const float FULL_SPEED_COUNTS = 10000.0 / 60 * 11 * 2;
 
 const float MIN_DUTY = 0.25;  // smallest duty that turns a wheel
-const float KP = 0.2;         // encoder correction: duty per unit of speed error
-const float KI = 2.0;         // ... and per second of it
-const float MAX_TRIM = 0.25;  // most the encoders may add to or take from the duty
+const float KP = 0.4;         // encoder correction: duty per unit of speed error
+const float KI = 3.0;         // ... and per second of it
+const float STALL_RAMP = 1.5; // duty added per second while a wheel is nearly stuck
+const float UNSURE_TRIM = 0.25;  // most to add while an encoder is not trusted
 
 // --- Motor shield: PCA9685 PWM chip, two channels per motor ---
 const uint8_t SHIELD = 0x60;
@@ -34,6 +35,9 @@ bool shieldReady = false;
 int target[4];  // -1000..1000
 float trimSum[4];
 unsigned long silentFor[4];
+// Cleared when pushing hard gave no counts at all, set again by the next count: an
+// unplugged encoder must not send its wheel to full power on every command.
+bool encoderTrusted[4] = {true, true, true, true};
 long lastCount[4];
 unsigned long lastCommand, lastControl, lastReport;
 bool commanded = false;
@@ -105,24 +109,35 @@ void setTarget(uint8_t i, int value) {
 }
 
 float motorDuty(uint8_t i, long moved, float dt) {
+  if (moved != 0) encoderTrusted[i] = true;  // also when turned by hand
   if (target[i] == 0) return 0;
   float wanted = abs(target[i]) / 1000.0;
 
   // Speed only, not direction: a swapped encoder wire must not make a wheel run away.
   float speed = labs(moved) / dt / FULL_SPEED_COUNTS;
-  if (moved != 0)
+  if (moved != 0) {
     silentFor[i] = 0;
-  else if (wanted >= 0.05 && silentFor[i] < SILENT_MS)
+  } else if (silentFor[i] < SILENT_MS) {
     silentFor[i] += (unsigned long)(dt * 1000);
-
-  // No counts for a while: encoder unplugged or wheel blocked, so don't push harder.
-  float trim = 0;
-  if (silentFor[i] < SILENT_MS) {
-    float error = wanted - speed;
-    trimSum[i] = constrain(trimSum[i] + KI * error * dt, -MAX_TRIM, MAX_TRIM);
-    trim = constrain(trimSum[i] + KP * error, -MAX_TRIM, MAX_TRIM);
   }
-  float duty = constrain(MIN_DUTY + wanted * (1 - MIN_DUTY) + trim, 0.0, 1.0);
+
+  float base = MIN_DUTY + wanted * (1 - MIN_DUTY);
+  // Still no counts: encoder unplugged or wheel blocked. Ease off until it moves or
+  // gets a new command, to protect the motor and the shield.
+  if (silentFor[i] >= SILENT_MS) {
+    encoderTrusted[i] = false;
+    trimSum[i] = 0;
+    return target[i] > 0 ? base : -base;
+  }
+
+  // The encoders may use the whole range, from no power to full power.
+  float most = encoderTrusted[i] ? 1 - base : min(UNSURE_TRIM, 1 - base);
+  float error = wanted - speed;
+  float rate = KI * error;
+  // At low speed the error is small, so don't wait for it to overcome the floor
+  if (speed < wanted / 4) rate = max(rate, STALL_RAMP);
+  trimSum[i] = constrain(trimSum[i] + rate * dt, -base, most);
+  float duty = base + constrain(trimSum[i] + KP * error, -base, most);
   return target[i] > 0 ? duty : -duty;
 }
 
