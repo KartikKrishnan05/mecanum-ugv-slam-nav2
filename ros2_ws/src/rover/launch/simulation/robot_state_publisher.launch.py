@@ -58,7 +58,16 @@ def generate_launch_description():
     # ``value_type=str`` stops launch_ros from parsing the XML as YAML, which fails
     # as soon as the URDF contains ": " (e.g. in a comment).
     robot_description_config = ParameterValue(
-        Command(["xacro ", xacro_path]), value_type=str
+        Command(
+            [
+                "xacro ", xacro_path,
+                " payload_x:=", LaunchConfiguration("payload_x", default="0.0"),
+                " payload_y:=", LaunchConfiguration("payload_y", default="0.0"),
+                " roller_grip:=", LaunchConfiguration("roller_grip", default="0.8"),
+                " roller_drag:=", LaunchConfiguration("roller_drag", default="0.1"),
+            ]
+        ),
+        value_type=str,
     )
 
     # -----------------------------------------------------------------

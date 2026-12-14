@@ -16,12 +16,35 @@
     cmd_timeout: 0.5
 
     # Flip a whole direction of motion: [forward, strafe, rotate], each 1 or -1.
-    # The robot drives with the README's rear as its front: a 180 degree turn, which
-    # flips forward AND strafe (not rotation). Measured 2026-12-14 against LiDAR odometry.
-    axis_sign: [-1, -1, 1]
+    # `ros2 run rover wheel_calibration` names the wheels from the driving front
+    # (where w goes), and then this is [1, 1, 1].
+    axis_sign: [1, 1, 1]
+
+    # How the robot really moves on your floor, slip included, measured with
+    # `ros2 run rover motion_calibration`: 3 rows (vx m/s, vy m/s, wz rad/s) of
+    # 4 numbers (per rad/s of front_left, front_right, rear_left, rear_right).
+    # Used for driving and for the wheel odometry. All zeros = the ideal mecanum
+    # maths from wheel_radius and the half sizes above.
+    motion_matrix: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 
     # Flip a wheel that spins the wrong way: 1 or -1
-    wheel_sign: [1, 1, 1, 1]
+    wheel_sign: [-1, -1, -1, -1]
+
+    # --- Wheel encoders (uno mode): odometry on wheel/odom, wheel states on joint_states ---
+    # Counts per wheel turn: 11 pulses per motor turn, both edges of one channel,
+    # 1:90 gearbox = 11 * 2 * 90. Check: one wheel turn by hand should move its
+    # joint_states position by 6.28 rad.
+    encoder_counts_per_rev: 1980.0
+    # Flip an encoder that counts backwards: 1 or -1. The driver logs an error
+    # naming the wheel when it sees one count against the commanded direction.
+    encoder_sign: [1, -1, 1, -1]
+    odom_frame: "odom"
+    base_frame: "base_footprint"
+    # Variance of the wheel odometry speeds [vx (m/s)^2, vy (m/s)^2, wz (rad/s)^2],
+    # read by the EKF. Sideways is the least certain: the rollers slip on carpet.
+    odom_twist_variance: [0.01, 0.04, 0.03]
+    # Warn when a wheel reaches less than this share of its commanded speed.
+    lag_warning: 0.6
 
     # "uno":     Arduino UNO + motor shield over USB, running firmware/uno_motor_controller
     # "hbridge": PCA9685 wired straight to the computer: 4 brushed DC motors
@@ -31,7 +54,7 @@
     # --- uno mode ---
     uno_port: "/dev/mecanum_uno"
     # Measured 2026-12-14 (single-port spin test): M1+M3 share a side, M2+M4 the other.
-    uno_motors: [1, 4, 3, 2]  # shield motor port (M1-M4) of each wheel
+    uno_motors: [1, 4, 2, 3]  # shield motor port (M1-M4) of each wheel
 
     # --- PCA9685 (hbridge and esc modes) ---
     i2c_bus: 7  # Jetson Orin Nano header pins 3 (SDA) and 5 (SCL)

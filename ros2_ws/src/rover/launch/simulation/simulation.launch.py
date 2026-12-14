@@ -20,8 +20,9 @@ complete simulation of the *rover* robot:
   multiplex and timestamp velocity commands.
 * Publishes a static transform that fixes the LiDAR frame hierarchy.
 
-All behaviour can be altered at launch time through the arguments
-``use_sim_time``, ``slam`` and ``nav2``.
+Arguments: ``slam``, ``nav2``, ``headless`` (no Gazebo window or RViz),
+``payload_x`` / ``payload_y`` (where the battery sits, m), ``roller_grip`` /
+``roller_drag`` (floor friction, see urdf/rover_core.xacro) and ``use_sim_time``.
 """
 
 import os
@@ -76,6 +77,7 @@ def generate_launch_description() -> LaunchDescription:
     use_sim_time = LaunchConfiguration("use_sim_time")
     use_slam = LaunchConfiguration("slam")
     use_nav2 = LaunchConfiguration("nav2")
+    headless = LaunchConfiguration("headless")
 
     # -----------------------------------------------------------------
     # File paths that are later passed to nodes or launch files
@@ -85,7 +87,6 @@ def generate_launch_description() -> LaunchDescription:
     slam_config_file = os.path.join(
         pkg_rover, "config", "mapper_params_online_async.yaml"
     )
-    default_rviz_config_path = os.path.join(pkg_rover, "rviz", "my_rviz_config.rviz")
 
     # -----------------------------------------------------------------
     # Set environment variables required by Gazebo
@@ -124,11 +125,18 @@ def generate_launch_description() -> LaunchDescription:
     # -----------------------------------------------------------------
 
     # 1. Start Gazebo simulator with the specified world file.
+    # headless: the server alone, no Gazebo window (and no RViz below), e.g. for
+    # automated tests or a machine without a display. -s = server only.
     gazebo_sim = ExecuteProcess(
-        cmd=["gz", "sim", "-r", "-v", "4", world_path],
+        cmd=[
+            "gz", "sim", "-r", "-v", "3",
+            PythonExpression(
+                ["'-s --headless-rendering' if '", headless, "'.lower() == 'true' else ''"]
+            ),
+            world_path,
+        ],
+        shell=True,  # lets the expression above expand to two flags, or none
         output="screen",
-        # -r   → run the simulation immediately
-        # -v 4 → set verbosity level to 4 (debug output)
     )
 
     # 2. Spawn the robot URDF into Gazebo.
@@ -155,7 +163,13 @@ def generate_launch_description() -> LaunchDescription:
         PythonLaunchDescriptionSource(
             os.path.join(launch_file_dir, "robot_state_publisher.launch.py")
         ),
-        launch_arguments={"use_sim_time": use_sim_time}.items(),
+        launch_arguments={
+            "use_sim_time": use_sim_time,
+            "payload_x": LaunchConfiguration("payload_x"),
+            "payload_y": LaunchConfiguration("payload_y"),
+            "roller_grip": LaunchConfiguration("roller_grip"),
+            "roller_drag": LaunchConfiguration("roller_drag"),
+        }.items(),
     )
 
     # 4. ROS ↔ Gazebo bridge.
@@ -226,7 +240,12 @@ def generate_launch_description() -> LaunchDescription:
             os.path.join(launch_file_dir, "navigation2.launch.py")
         ),
         condition=IfCondition(use_nav2),  # Only launch when nav2 == True
-        launch_arguments={"use_sim_time": use_sim_time, "slam": use_slam}.items(),
+        launch_arguments={
+            "use_sim_time": use_sim_time,
+            "slam": use_slam,
+            "rviz": PythonExpression(["not ", headless]),
+            "params_file": LaunchConfiguration("nav2_params"),
+        }.items(),
     )
 
     # 7. twist_mux - multiplexes several /cmd_vel sources into a single
@@ -290,9 +309,37 @@ def generate_launch_description() -> LaunchDescription:
                 description="Use simulation time published by Gazebo.",
             ),
             DeclareLaunchArgument(
-                "rviz_config",
-                default_value=default_rviz_config_path,
-                description="Path to the default RViz configuration file.",
+                "nav2_params",
+                default_value=os.path.join(pkg_rover, "config", "nav2_sim.yaml"),
+                description=(
+                    "Nav2 parameter file. The hardware ones work here too, to try "
+                    "them before the robot: config/nav2_slam_hardware.yaml (slam:=True)."
+                ),
+            ),
+            DeclareLaunchArgument(
+                "headless",
+                default_value="False",
+                description="Run Gazebo without its window, and no RViz.",
+            ),
+            DeclareLaunchArgument(
+                "payload_x",
+                default_value="0.0",
+                description="Battery position ahead of the robot centre (m).",
+            ),
+            DeclareLaunchArgument(
+                "payload_y",
+                default_value="0.0",
+                description="Battery position left of the robot centre (m).",
+            ),
+            DeclareLaunchArgument(
+                "roller_grip",
+                default_value="0.8",
+                description="Wheel friction across the rollers (carpet: ~0.4).",
+            ),
+            DeclareLaunchArgument(
+                "roller_drag",
+                default_value="0.1",
+                description="Roller resistance to spinning (carpet: ~0.3).",
             ),
             DeclareLaunchArgument(
                 "slam",

@@ -97,7 +97,7 @@ bt_navigator_navigate_to_pose_rclcpp_node:
 controller_server:
   ros__parameters:
     use_sim_time: False
-    controller_frequency: 20.0            # Send new velocity commands to the robot 20 times per second
+    controller_frequency: 20.0            # velocity commands per second
     min_x_velocity_threshold: 0.0001     # Treat any forward/backward velocity below 0.0001 m/s as zero (dead stop)
     min_y_velocity_threshold: 0.001  # sideways speed is real on this robot
     min_theta_velocity_threshold: 0.0001 # Treat any rotational velocity below 0.0001 rad/s as zero (dead stop)
@@ -117,25 +117,29 @@ controller_server:
     general_goal_checker:
       stateful: True  # Once the robot enters the goal tolerance, it stays "at goal" even if it drifts slightly out
       plugin: "nav2_controller::SimpleGoalChecker"
-      xy_goal_tolerance: 0.2  # The robot is considered "at the goal" when it's within 35cm of the target position
-      yaw_goal_tolerance: 0.25
+      xy_goal_tolerance: 0.1  # "at the goal" within 10 cm of the target position
+      yaw_goal_tolerance: 0.15  # and within ~9 degrees of the target heading
 
-    # Carpet: the rollers barely strafe there, so drive like a car (DiffDrive):
-    # turn toward the path, then go forward. On hard floors set motion_model "Omni"
-    # and the critics back to [..., "PathFollowCritic", "TwirlingCritic"] to strafe.
+    # MPPI with the Omni motion model: drives, strafes and rotates at once, like
+    # the simulation. There is deliberately no PreferForward / PathAngle critic, so
+    # strafing costs nothing extra.
+    # Fallback if strafing is ever unreliable again (battery off-centre, worn
+    # rollers, thick carpet): motion_model "DiffDrive" and replace TwirlingCritic
+    # with "PathAngleCritic", "PreferForwardCritic" (both are configured below):
+    # the robot then turns toward the path and drives forward like a car.
     FollowPath:
       plugin: "nav2_mppi_controller::MPPIController"
-      motion_model: "DiffDrive"
+      motion_model: "Omni"
       time_steps: 56
       model_dt: 0.05       # must be >= 1 / controller_frequency
       batch_size: 1000   # lower this if the CPU cannot keep up
       iteration_count: 1
-      vx_max: 0.35
-      vx_min: -0.25
+      vx_max: 0.2  # slow: faster overshoots goals and blurs the SLAM map
+      vx_min: -0.15
       vy_max: 0.2
-      wz_max: 1.2
-      ax_max: 0.8
-      ax_min: -0.8
+      wz_max: 0.6  # fast turns are what SLAM matches worst
+      ax_max: 0.5
+      ax_min: -0.5
       ay_max: 0.5
       ay_min: -0.5
       az_max: 3.0
@@ -148,7 +152,7 @@ controller_server:
       gamma: 0.015
       visualize: false
       regenerate_noises: true
-      critics: ["ConstraintCritic", "CostCritic", "GoalCritic", "GoalAngleCritic", "PathAlignCritic", "PathFollowCritic", "PathAngleCritic", "PreferForwardCritic"]
+      critics: ["ConstraintCritic", "CostCritic", "GoalCritic", "GoalAngleCritic", "PathAlignCritic", "PathFollowCritic", "TwirlingCritic"]
       ConstraintCritic:
         enabled: true
         cost_power: 1
@@ -187,11 +191,11 @@ controller_server:
         cost_weight: 5.0
         offset_from_furthest: 5
         threshold_to_consider: 1.4
-      TwirlingCritic:   # discourages pointless spinning on the way (Omni only)
+      TwirlingCritic:   # discourages pointless spinning on the way
         enabled: true
         cost_power: 1
         cost_weight: 10.0
-      PathAngleCritic:   # turn to face the path (DiffDrive)
+      PathAngleCritic:   # DiffDrive fallback only: turn to face the path
         enabled: true
         cost_power: 1
         cost_weight: 2.0
@@ -199,7 +203,7 @@ controller_server:
         threshold_to_consider: 0.5
         max_angle_to_furthest: 1.0
         mode: 0
-      PreferForwardCritic:
+      PreferForwardCritic:   # DiffDrive fallback only
         enabled: true
         cost_power: 1
         cost_weight: 5.0
@@ -249,8 +253,8 @@ local_costmap:
     ros__parameters:
       # The local costmap is a small map window that moves with the robot.
       # It tracks real-time obstacles for the controller to avoid.
-      update_frequency: 10.0   # Rebuild the local costmap 10 times per second using fresh sensor data
-      publish_frequency: 5.0   # Publish the costmap to RViz/other nodes 5 times per second
+      update_frequency: 10.0   # Hz: rebuild from fresh scans
+      publish_frequency: 5.0   # Hz: publish to RViz
       global_frame: odom        # Local costmap is anchored to the odom frame (moves slightly with odometry drift)
       robot_base_frame: base_link
       use_sim_time: False
@@ -295,7 +299,7 @@ global_costmap:
     ros__parameters:
       # The global costmap covers the entire known map.
       # It is used by the path planner to find long-distance routes.
-      update_frequency: 0.2   # Update the full map once per second (slower than local — whole map is expensive)
+      update_frequency: 0.2   # Hz (whole map: expensive)
       publish_frequency: 1.0  # Publish the global costmap once per second
       global_frame: map        # Anchored to the static map frame — does not drift
       robot_base_frame: base_link
@@ -395,14 +399,14 @@ velocity_smoother:
     # The velocity smoother filters out sudden jumps in the velocity commands
     # so the robot accelerates and decelerates smoothly instead of jerking.
     use_sim_time: False
-    smoothing_frequency: 50.0  # Apply velocity smoothing 50 times per second
+    smoothing_frequency: 50.0  # Hz
     scale_velocities: False     # Don't scale all velocity components proportionally — apply limits independently
     feedback: "OPEN_LOOP"       # Trust the commanded velocity, not the measured odometry, for smoothing calculations
 
     # Format: [forward/backward (m/s), sideways (m/s), rotation (rad/s)]
-    max_velocity: [0.35, 0.2, 1.2]  # [x, y, theta]
-    min_velocity: [-0.25, -0.2, -1.2]  # [x, y, theta]
-    max_accel: [0.8, 0.6, 3.0]  # [x, y, theta]
+    max_velocity: [0.2, 0.2, 0.6]  # [x, y, theta]; keep in step with FollowPath
+    min_velocity: [-0.15, -0.2, -0.6]  # [x, y, theta]
+    max_accel: [0.5, 0.5, 2.0]  # [x, y, theta]
     max_decel: [-1.0, -1.0, -3.0]  # [x, y, theta]
     deadband_velocity: [0.01, 0.01, 0.02]  # [x, y, theta]
 
@@ -466,13 +470,11 @@ lifecycle_manager_navigation:
       - controller_server    # 1. Start the velocity controller first (needed by others)
       - smoother_server      # 2. Start the path smoother
       - planner_server       # 3. Start the global path planner
-      - route_server         # 4. Start the route server
       - behavior_server      # 5. Start recovery behaviors
       - bt_navigator         # 6. Start the behavior tree (depends on all servers above)
       - waypoint_follower    # 7. Start the waypoint mission executor
       - velocity_smoother    # 8. Start the velocity smoother (post-processes controller output)
       - collision_monitor    # 9. Start the safety layer last (monitors everything above)
-      - docking_server       # 10. Start the docking server
 
 
 docking_server:

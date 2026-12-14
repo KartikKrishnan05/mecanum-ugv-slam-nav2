@@ -31,7 +31,7 @@ class JoystickTeleop(Node):
                 ("joy_dev", "/dev/input/js0"),
                 ("max_joystick_value", 32767.0),
                 ("deadzone", 0.08),
-                ("forward_limit", 0.65),
+                ("forward_limit", 0.5),
                 ("backward_limit", 0.4),
                 ("strafe_limit", 0.4),
                 ("rotate_limit", 1.0),

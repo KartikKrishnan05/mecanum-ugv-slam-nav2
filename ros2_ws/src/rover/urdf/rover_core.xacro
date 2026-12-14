@@ -29,6 +29,24 @@
     <xacro:property name="chassis_w" value="0.18"/>
     <xacro:property name="chassis_h" value="0.06"/>
 
+    <!-- Payload on top of the plate: the ~5 kg battery plus the Jetson. It weighs
+         twice the rest of the robot, so where it sits decides how the load spreads
+         over the four wheels. Off-centre, the light wheels slip and a strafe swings
+         round (the bug before 2026-12-14, fixed by centring the battery). Move it
+         to see that in simulation:
+           ros2 launch rover simulation.launch.py payload_x:=0.08 payload_y:=0.05 -->
+    <xacro:arg name="payload_x" default="0.0"/>
+    <xacro:arg name="payload_y" default="0.0"/>
+    <xacro:property name="payload_mass" value="5.3"/>
+
+    <!-- Wheel-floor friction, see mecanum_wheel below. Defaults: rubber rollers on
+         an office floor; set roller_drag:=0.0 for ideal rollers. -->
+    <xacro:arg name="roller_grip" default="0.8"/>
+    <xacro:arg name="roller_drag" default="0.1"/>
+    <xacro:property name="payload_l" value="0.16"/>
+    <xacro:property name="payload_w" value="0.10"/>
+    <xacro:property name="payload_h" value="0.07"/>
+
     <material name="black"><color rgba="0.07 0.07 0.075 1"/></material>
     <material name="silver"><color rgba="0.78 0.79 0.80 1"/></material>
     <material name="gloss_black"><color rgba="0.02 0.02 0.025 1"/></material>
@@ -38,6 +56,7 @@
     <material name="white"><color rgba="0.92 0.92 0.90 1"/></material>
     <material name="blue"><color rgba="0.05 0.25 0.60 1"/></material>
     <material name="accent"><color rgba="0.95 0.45 0.05 1"/></material>
+    <material name="battery"><color rgba="0.15 0.35 0.20 1"/></material>
 
     <xacro:macro name="mesh_visual" params="mesh material z:=0">
         <visual>
@@ -99,12 +118,9 @@
         <xacro:box_visual xyz="0 -0.045 0.006" size="0.053 0.068 0.002" material="black"/>
         <xacro:box_visual xyz="0 -0.045 0.012" size="0.040 0.060 0.010" material="gloss_black"/>
 
-        <!-- Not in the kit: LiDAR deck on standoffs, and a front marker -->
-        <xacro:cyl_visual xyz="0.03 0.03 0.0475" r="0.003" l="0.036" material="steel"/>
-        <xacro:cyl_visual xyz="0.03 -0.03 0.0475" r="0.003" l="0.036" material="steel"/>
-        <xacro:cyl_visual xyz="-0.03 0.03 0.0475" r="0.003" l="0.036" material="steel"/>
-        <xacro:cyl_visual xyz="-0.03 -0.03 0.0475" r="0.003" l="0.036" material="steel"/>
-        <xacro:box_visual xyz="0 0 0.067" size="0.08 0.08 0.003" material="${finish}"/>
+        <!-- Not in the kit: LiDAR deck on the payload (lidar.xacro sits on it), and
+             a front marker -->
+        <xacro:box_visual xyz="0 0 ${plate_z + 0.002 + payload_h + 0.0015}" size="0.08 0.08 0.003" material="${finish}"/>
         <xacro:box_visual xyz="0.168 0 ${plate_z + 0.002}" size="0.008 0.05 0.002" material="accent"/>
 
         <collision>
@@ -124,6 +140,23 @@
                 izz="${chassis_mass/12*(chassis_l*chassis_l + chassis_w*chassis_w)}"/>
         </inertial>
     </link>
+
+    <link name="payload">
+        <xacro:box_visual xyz="0 0 0" size="${payload_l} ${payload_w} ${payload_h}" material="battery"/>
+        <inertial>
+            <mass value="${payload_mass}"/>
+            <inertia
+                ixx="${payload_mass/12*(payload_w*payload_w + payload_h*payload_h)}" ixy="0" ixz="0"
+                iyy="${payload_mass/12*(payload_l*payload_l + payload_h*payload_h)}" iyz="0"
+                izz="${payload_mass/12*(payload_l*payload_l + payload_w*payload_w)}"/>
+        </inertial>
+    </link>
+
+    <joint name="payload_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="payload"/>
+        <origin xyz="$(arg payload_x) $(arg payload_y) ${plate_z + 0.002 + payload_h/2}"/>
+    </joint>
 
     <!-- s = +1 for front-left / rear-right, -1 for front-right / rear-left.
          The ground-contact roller axis is then (1, -s, 0) in the robot frame. -->
@@ -155,17 +188,19 @@
             <dynamics damping="0.005" friction="0"/>
         </joint>
 
-        <!-- Mecanum physics: grip along the contact roller's axis (mu), free
-             sliding across it (mu2 = 0, i.e. the roller spinning). fdir1 must be
-             expressed in a NON-rotating body. Gazebo merges base_link into
-             base_footprint (fixed joint), so base_footprint is that body. -->
+        <!-- Mecanum physics: grip across the contact roller (mu = roller_grip),
+             little resistance along it (mu2 = roller_drag: the roller spinning in
+             its bearings). Both scale with the wheel's load, which is why the load
+             must be balanced. fdir1 must be expressed in a NON-rotating body.
+             Gazebo merges base_link into base_footprint (fixed joint), so
+             base_footprint is that body. -->
         <gazebo reference="${prefix}_wheel">
             <collision>
                 <surface>
                     <friction>
                         <ode>
-                            <mu>1.0</mu>
-                            <mu2>0.0</mu2>
+                            <mu>$(arg roller_grip)</mu>
+                            <mu2>$(arg roller_drag)</mu2>
                             <fdir1 gz:expressed_in="base_footprint">1 ${-s} 0</fdir1>
                         </ode>
                     </friction>

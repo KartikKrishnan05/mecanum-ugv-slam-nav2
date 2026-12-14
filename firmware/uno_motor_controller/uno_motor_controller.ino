@@ -5,8 +5,9 @@
 //
 // Serial, 115200 baud. Every line ends in *XX, the XOR of the text before it (hex):
 //   Jetson -> UNO   V <m1> <m2> <m3> <m4>*XX       speeds, -1000..1000 (full speed)
-//   UNO -> Jetson   E <c1> <c2> <c3> <c4> <st>*XX  encoder counts and status bits:
-//                   0-3: M1-M4 encoder silent, 4: shield not answering, 5: no commands
+//   UNO -> Jetson   E <c1> <c2> <c3> <c4> <st> <ms>*XX  encoder counts, status bits
+//                   (0-3: M1-M4 encoder silent, 4: shield not answering, 5: no
+//                   commands) and the UNO's clock when the counts were read (ms)
 
 #include <Wire.h>
 #include <avr/wdt.h>
@@ -21,8 +22,10 @@ const unsigned long SILENT_MS = 1000;
 const float FULL_SPEED_COUNTS = 10000.0 / 60 * 11 * 2;
 
 const float MIN_DUTY = 0.25;  // smallest duty that turns a wheel
-const float KP = 0.4;         // encoder correction: duty per unit of speed error
-const float KI = 3.0;         // ... and per second of it
+// Encoder correction. Strong enough that a wheel which starts too fast (no load, in
+// the air) or too slow (carpet) is on speed within ~0.1 s, so all four start together.
+const float KP = 1.0;         // duty per unit of speed error
+const float KI = 8.0;         // ... and per second of it
 const float STALL_RAMP = 1.5; // duty added per second while a wheel is nearly stuck
 const float UNSURE_TRIM = 0.25;  // most to add while an encoder is not trusted
 
@@ -196,15 +199,21 @@ void readSerial() {
 }
 
 void report() {
+  long now[4];  // the live counts, not the last control step's: exact intervals
+  noInterrupts();
+  for (uint8_t i = 0; i < 4; i++) now[i] = counts[i];
+  interrupts();
+  unsigned long readAt = millis();
+
   uint8_t status = 0;
   for (uint8_t i = 0; i < 4; i++)
     if (silentFor[i] >= SILENT_MS) status |= 1 << i;
   if (!shieldReady) status |= 1 << 4;
   if (!commanded) status |= 1 << 5;
 
-  char text[64];
-  snprintf(text, sizeof(text), "E %ld %ld %ld %ld %u", lastCount[0], lastCount[1],
-           lastCount[2], lastCount[3], (unsigned)status);
+  char text[80];
+  snprintf(text, sizeof(text), "E %ld %ld %ld %ld %u %lu", now[0], now[1], now[2],
+           now[3], (unsigned)status, readAt);
   if (Serial.availableForWrite() < (int)strlen(text) + 5) return;  // never block
   char end[6];
   snprintf(end, sizeof(end), "*%02X\n", (unsigned)checksum(text));

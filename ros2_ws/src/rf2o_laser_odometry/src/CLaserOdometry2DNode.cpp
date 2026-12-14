@@ -39,6 +39,15 @@ CLaserOdometry2DNode::CLaserOdometry2DNode(): Node("CLaserOdometry2DNode")
   this->get_parameter("init_pose_from_topic", init_pose_from_topic);
   this->declare_parameter<double>("freq", 10.0);
   this->get_parameter("freq", freq);
+  // Variance of [vx, vy, wz] for a sensor-fusion filter (e.g. robot_localization);
+  // all zero publishes no covariance, as before.
+  this->declare_parameter<std::vector<double>>("twist_variance", {0.0, 0.0, 0.0});
+  this->get_parameter("twist_variance", twist_variance);
+  if (twist_variance.size() != 3)
+  {
+    RCLCPP_WARN(get_logger(), "twist_variance needs 3 values (vx, vy, wz); ignoring it");
+    twist_variance = {0.0, 0.0, 0.0};
+  }
 
   // Init Publishers and Subscribers
   //---------------------------------
@@ -225,6 +234,9 @@ void CLaserOdometry2DNode::publish()
   odom.twist.twist.linear.x = rf2o_ref.lin_speed;    //linear speed
   odom.twist.twist.linear.y = rf2o_ref.lin_speed_y;  //lateral speed (holonomic base)
   odom.twist.twist.angular.z = rf2o_ref.ang_speed;   //angular speed
+  odom.twist.covariance[0] = twist_variance[0];
+  odom.twist.covariance[7] = twist_variance[1];
+  odom.twist.covariance[35] = twist_variance[2];
   //publish the message
   odom_pub->publish(odom);
 

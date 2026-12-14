@@ -1,0 +1,18 @@
+# Where the RPLIDAR A3 sits on the real robot: the base_link -> laser transform,
+# read by launch/hardware/hardware.launch.py. base_link is the centre of the four
+# wheels at axle height; x forward (where `w` drives), y left, z up.
+#
+# x, y, z: measure with a tape (m).
+# yaw:     measure with `ros2 run rover lidar_alignment` (robot squared up to a wall,
+#          no driving needed), which can also write it here. rad, positive = the
+#          LiDAR's forward is turned to the left.
+#
+# History: 0.305 (2026-12-14 morning) and then 1.066 (afternoon) were both
+# estimated from laser odometry while driving, with the battery off-centre. A
+# mecanum robot with uneven wheel loads can crab sideways while "driving straight",
+# which looks exactly like a turned LiDAR, so neither value is trustworthy.
+# Re-measure with lidar_alignment now that the battery is centred.
+x: 0.18
+y: 0.0
+z: 0.25
+yaw: 1.066

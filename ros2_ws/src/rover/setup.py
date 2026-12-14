@@ -8,8 +8,8 @@ This script defines the ROS 2 package structure and installation rules:
     installation destinations in the ``share/`` directory.
 * **Recursive Copying:** Automatically traverses specific directories (like
     meshes and worlds) to ensure all nested assets are installed.
-* **Entry Points:** Registers the executable nodes (`teleop`, `twist_stamper`)
-    so they can be run via ``ros2 run``.
+* **Entry Points:** Registers the nodes and tools so they can be run via
+    ``ros2 run rover <name>``.
 """
 
 import os
@@ -92,6 +92,10 @@ setup(
             "motor_driver_mecanum = rover.motor_driver_mecanum:main",
             "twist_stamper = rover.twist_stamper:main",
             "frontier_explorer = rover.frontier_explorer:main",
+            "wheel_calibration = rover.wheel_calibration:main",
+            "motion_calibration = rover.motion_calibration:main",
+            "lidar_alignment = rover.lidar_alignment:main",
+            "drive_test = rover.drive_test:main",
         ],
     },
 )

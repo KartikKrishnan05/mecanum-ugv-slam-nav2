@@ -1,5 +1,6 @@
 import os
 
+import yaml
 from ament_index_python.packages import get_package_share_directory
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.conditions import IfCondition
@@ -20,6 +21,8 @@ def generate_launch_description() -> LaunchDescription:
     # Launch Configurations
     use_sim_time = LaunchConfiguration("use_sim_time")
     nav_mode = LaunchConfiguration("mode")
+    use_ekf = LaunchConfiguration("ekf")
+    ekf_on = PythonExpression(["'", use_ekf, "'.lower() == 'true'"])
 
     # Hardcoded Paths
     xacro_path = os.path.join(pkg_rover, "urdf", "rover_roscontrol.urdf.xacro")
@@ -28,6 +31,8 @@ def generate_launch_description() -> LaunchDescription:
     )
     static_map_path = os.path.join(pkg_rover, "maps", "3rdfloor_office.yaml")
     nav_params_path = os.path.join(pkg_rover, "config", "nav2_hardware.yaml")
+    ekf_params_path = os.path.join(pkg_rover, "config", "ekf_hardware.yaml")
+    lidar_mount_path = os.path.join(pkg_rover, "config", "lidar_mount.yaml")
     # Nav2 params for slam_nav mode — no AMCL, no static map server
     slam_nav_params_path = os.path.join(pkg_rover, "config", "nav2_slam_hardware.yaml")
 
@@ -54,7 +59,8 @@ def generate_launch_description() -> LaunchDescription:
         launch_arguments={"serial_port": LaunchConfiguration("serial_port")}.items(),
     )
 
-    # 3. RF2O Laser Odometry
+    # 3. RF2O laser odometry. With the EKF it only feeds it (/odom_rf2o, no TF);
+    #    without, it is the odometry itself (/odom and odom -> base_footprint).
     rf2o_node = Node(
         package="rf2o_laser_odometry",
         executable="rf2o_laser_odometry_node",
@@ -64,8 +70,16 @@ def generate_launch_description() -> LaunchDescription:
         parameters=[
             {
                 "laser_scan_topic": "/scan",
-                "odom_topic": "/odom",
-                "publish_tf": True,
+                "odom_topic": ParameterValue(
+                    PythonExpression(["'/odom_rf2o' if ", ekf_on, " else '/odom'"]),
+                    value_type=str,
+                ),
+                "publish_tf": ParameterValue(
+                    PythonExpression(["not ", ekf_on]), value_type=bool
+                ),
+                # Variance of [vx, vy, wz] for the EKF (compare odom_twist_variance
+                # in motor_driver_config.yaml for the wheels)
+                "twist_variance": [0.01, 0.01, 0.02],
                 "base_frame_id": "base_footprint",
                 "odom_frame_id": "odom",
                 "init_pose_from_topic": "",
@@ -75,6 +89,18 @@ def generate_launch_description() -> LaunchDescription:
         ],
     )
 
+    # 3b. EKF: wheel encoders (motor driver, /wheel/odom) + laser odometry
+    #     (/odom_rf2o) -> /odom and odom -> base_footprint. Without the motor
+    #     driver it runs on the laser alone.
+    ekf_node = Node(
+        package="robot_localization",
+        executable="ekf_node",
+        name="ekf_filter_node",
+        parameters=[ekf_params_path, {"use_sim_time": use_sim_time}],
+        remappings=[("odometry/filtered", "/odom")],
+        condition=IfCondition(use_ekf),
+    )
+
     # 4. SLAM Toolbox — builds the live map and publishes map→odom TF.
     #    Active for both 'mapping' (map-only) and 'slam_nav' (map + navigate).
     slam_toolbox = IncludeLaunchDescription(
@@ -82,7 +108,7 @@ def generate_launch_description() -> LaunchDescription:
             os.path.join(pkg_slam_toolbox, "launch", "online_async_launch.py")
         ),
         launch_arguments={
-            "slam_params_file": default_slam_config,
+            "slam_params_file": LaunchConfiguration("slam_params_file"),
             "use_sim_time": use_sim_time,
         }.items(),
         condition=IfCondition(
@@ -102,7 +128,7 @@ def generate_launch_description() -> LaunchDescription:
         launch_arguments={
             "use_sim_time": use_sim_time,
             "params_file": nav_params_path,
-            "map": static_map_path,
+            "map": LaunchConfiguration("map"),
             "autostart": "true",
         }.items(),
     )
@@ -123,15 +149,18 @@ def generate_launch_description() -> LaunchDescription:
         }.items(),
     )
 
-    # 7. Static TF: base_link → laser (x y z yaw pitch roll).
-    #    MEASURE THIS on your robot. Yaw of pi = LiDAR mounted facing backwards.
-    #    Estimated 2026-12-14 from LiDAR odometry on test drives: the LiDAR faces
-    #    forward but turned 17.4 deg (0.305 rad) left, and sits ~0.18 m ahead of the
-    #    rotation centre. Check x with a tape measure.
+    # 7. Static TF: base_link -> laser, from config/lidar_mount.yaml
+    #    (measure it there; `ros2 run rover lidar_alignment` finds the yaw).
+    with open(lidar_mount_path) as file:
+        mount = yaml.safe_load(file)
     lidar_tf_publisher = Node(
         package="tf2_ros",
         executable="static_transform_publisher",
-        arguments=["0.18", "0", "0.25", "0.305", "0", "0", "base_link", "laser"],
+        arguments=[
+            *("--x", str(mount["x"]), "--y", str(mount["y"]), "--z", str(mount["z"])),
+            *("--yaw", str(mount["yaw"]), "--pitch", "0", "--roll", "0"),
+            *("--frame-id", "base_link", "--child-frame-id", "laser"),
+        ],
     )
 
     return LaunchDescription(
@@ -156,12 +185,26 @@ def generate_launch_description() -> LaunchDescription:
             # Fixed name from rplidar.rules: ttyUSB numbers can swap with the UNO's
             DeclareLaunchArgument("serial_port", default_value="/dev/rplidar"),
             DeclareLaunchArgument(
+                "ekf",
+                default_value="true",
+                description=(
+                    "Fuse wheel and laser odometry with an EKF; "
+                    "false = laser odometry alone"
+                ),
+            ),
+            DeclareLaunchArgument(
                 "slam_params_file", default_value=default_slam_config
+            ),
+            DeclareLaunchArgument(
+                "map",
+                default_value=static_map_path,
+                description="Saved map (.yaml) for mode:=nav",
             ),
             robot_state_publisher,
             lidar_driver,
             lidar_tf_publisher,
             rf2o_node,
+            ekf_node,
             slam_toolbox,
             nav2_stack,
             nav2_navigation_only,

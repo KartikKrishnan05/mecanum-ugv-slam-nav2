@@ -23,7 +23,7 @@ if ! apt-cache show ros-jazzy-ros-base > /dev/null 2>&1; then
     sudo dpkg -i /tmp/ros2-apt-source.deb
     sudo apt-get update
 fi
-apt_install ros-jazzy-ros-base ros-dev-tools i2c-tools joystick
+apt_install ros-jazzy-ros-base ros-dev-tools i2c-tools joystick tmux tmuxinator
 source /opt/ros/jazzy/setup.bash
 
 [ -e /etc/ros/rosdep/sources.list.d/20-default.list ] || sudo rosdep init

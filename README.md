@@ -9,8 +9,10 @@ and WiFi heatmapping, plus a driver for real hardware.
 It is the holonomic sibling of
 [ackermann-rover-slam-nav2](https://github.com/KartikKrishnan05/ackermann-rover-slam-nav2).
 
-> **Status:** simulation works. The hardware stack has been tested against an emulated
-> motor board and LiDAR, not yet on a real robot.
+> **Status:** simulation works. The real robot (Jetson Orin Nano, RPLIDAR A3, Arduino
+> UNO motor shield, ~5 kg battery) drives, maps and navigates. Strafing was unreliable
+> until 2026-12-14, when the battery was moved to the centre: see
+> [Balance the load](#balance-the-load).
 
 ## Quick start: native Ubuntu 24.04
 
@@ -76,8 +78,18 @@ keyboard teleop before using Nav2: it publishes continuously and outranks Nav2.
 | Build a map by hand | `ros2 launch rover simulation.launch.py slam:=True nav2:=False` |
 | Map and navigate together | `ros2 launch rover simulation.launch.py slam:=True nav2:=True` |
 | Explore autonomously | the line above, then `ros2 run rover frontier_explorer --ros-args -p use_sim_time:=true` |
+| Check every move goes straight | `nav2:=False`, then `ros2 run rover drive_test` |
 
 Send goals with **2D Goal Pose** / **Nav2 Goal** in RViz.
+
+More launch arguments:
+
+| Argument | Default | |
+| --- | --- | --- |
+| `headless` | `False` | Gazebo server only, no windows (no RViz either) |
+| `payload_x`, `payload_y` | `0.0` | Where the battery sits, m from the centre (forward, left) |
+| `roller_grip`, `roller_drag` | `0.8`, `0.1` | Floor friction; carpet is about `0.4`, `0.3` |
+| `nav2_params` | `config/nav2_sim.yaml` | Try the robot's Nav2 settings, e.g. `config/nav2_slam_hardware.yaml` with `slam:=True` |
 
 ## How it works
 
@@ -96,6 +108,8 @@ cmd_vel_mux -> motor_driver_mecanum -> USB -> Arduino UNO -> 4 motors         (h
 `silver`. The LiDAR deck and the orange front marker are additions.
 
 Dimensions were estimated from the kit's assembly video; check them against yours.
+The battery and Jetson are modelled as one 5.3 kg box on the plate (`payload_*`
+arguments above).
 
 | | |
 | --- | --- |
@@ -111,7 +125,9 @@ and the [gz_ros2_control demo](https://github.com/ros-controls/gz_ros2_control/t
 
 ### Kinematics
 
-With wheel radius $r$ and $L$ = half wheelbase + half track = 0.256 m:
+In [`rover/mecanum.py`](ros2_ws/src/rover/rover/mecanum.py), shared by the motor
+driver and the calibration tools. With wheel radius $r$ and $L$ = half wheelbase +
+half track = 0.256 m:
 
 ```text
 front_left  = (vx - vy - L*wz) / r      front_right = (vx + vy + L*wz) / r
@@ -136,17 +152,26 @@ rear_left   = (vx + vy - L*wz) / r      rear_right  = (vx - vy + L*wz) / r
 > Put the robot **on blocks, wheels in the air**, for the first run.
 
 1. Mount the wheels so the rollers form an **X seen from above**. The wrong
-   arrangement drives straight but will not strafe or rotate properly.
+   arrangement drives straight but will not strafe or rotate properly. Put the
+   battery in the **centre** ([why](#balance-the-load)).
 2. Stack the motor shield on the Arduino UNO, with the motors on M1 = front left,
    M2 = rear left, M3 = rear right, M4 = front right and the encoders plugged in.
    Connect the UNO to the computer by USB and the battery to the shield. With the battery
    off, run `./firmware/flash.sh` once to upload the motor controller.
    `config/motor_driver_config.yaml` has the geometry, and `output_mode` for driving a
    PCA9685 over I²C instead (bus 7 = Jetson Orin Nano header pins 3 and 5).
-3. Test forward, strafe and rotate. Flip `wheel_sign` for any wheel spinning backwards,
-   or `axis_sign` if a whole direction (e.g. forward/back) is reversed.
-4. Set the LiDAR position in `launch/hardware/hardware.launch.py`.
-5. If your geometry differs, also update `urdf/rover_core.xacro`,
+3. Calibrate, in this order (each tool explains itself and can write its result into
+   the config; restart the stack afterwards):
+
+   | Tool | Robot | Finds | Writes |
+   | --- | --- | --- | --- |
+   | `ros2 run rover wheel_calibration` | wheels in the air, motor driver stopped | which shield port drives which wheel, and which way | `uno_motors`, `wheel_sign`, `encoder_sign` |
+   | `ros2 run rover lidar_alignment` | squared up facing a wall, LiDAR running | which way the LiDAR faces | `config/lidar_mount.yaml` `yaw` |
+   | `ros2 run rover drive_test --ros-args -p odom_topic:=/odom_rf2o` | on the floor, ~1 m free, whole stack running | whether every move (forward, strafe, diagonal, turn) goes where it is told | nothing: PASS/FAIL |
+   | `ros2 run rover motion_calibration` | on the floor, motor driver stopped | how the floor really responds, slip included | `motion_matrix` (optional) |
+
+   Measure the LiDAR's x and z with a tape into `config/lidar_mount.yaml`.
+4. If your geometry differs, also update `urdf/rover_core.xacro`,
    `config/ros2_controllers.yaml` and the footprints in `config/nav2_*.yaml`.
 
 Natively, `install.sh` grants access to the LiDAR, motor board and gamepad (log out and
@@ -165,12 +190,47 @@ ros2 launch rover teleop.launch.py mode:=joystick      # shell 3 (or mode:=keybo
 ros2 launch rover hardware.launch.py mode:=slam_nav    # shell 4
 ```
 
+Or start all four in one tmux session (natively), which keeps running if SSH drops:
+
+```bash
+./rover.sh slam_nav            # mode (default idle), then teleop: keyboard (default) | joystick | none
+./rover.sh                     # reattach later
+./rover.sh stop                # Ctrl-C every node, then close the session
+```
+
+Keys typed in the bottom-right pane drive the robot. `Ctrl-b d` detaches,
+`Ctrl-b` + arrow changes pane, `Ctrl-b n` switches to a spare shell window. The
+layout is in [`.tmuxinator.yml`](.tmuxinator.yml).
+
 | `mode` | Runs |
 | --- | --- |
 | `idle` | LiDAR and laser odometry |
 | `mapping` | + SLAM |
 | `nav` | + Nav2 on the saved map `maps/3rdfloor_office.yaml` |
 | `slam_nav` | + SLAM and Nav2 together; use with `frontier_explorer` |
+
+### Balance the load
+
+The battery weighs about twice as much as the rest of the robot, so where it sits
+decides how the weight spreads over the four wheels. A mecanum wheel only pushes
+along its rollers, and only as hard as it is pressed onto the floor: with the battery
+off-centre the light wheels slip, and a strafe drifts, swings round or even goes the
+wrong way. Driving forward still looks fine, which makes it easy to blame something
+else. (The LiDAR yaw in `lidar_mount.yaml` was "measured" from such crabbing drives;
+re-measure it with `lidar_alignment`.)
+
+The simulation shows it. Same carpet-like floor (`roller_grip:=0.4 roller_drag:=0.3`),
+`ros2 run rover drive_test`:
+
+| Battery | Strafe left | Strafe right | Diagonals |
+| --- | --- | --- | --- |
+| centred | straight | straight | straight |
+| 3 cm forward, 2 cm left | straight | straight | straight |
+| 8 cm forward, 5 cm left | went backwards, 97° off | 82° off, turning 70°/m | did not move |
+
+On a grippy floor (the defaults) even the off-centre battery passes. Keep the battery
+within a few cm of the centre, and low. If strafing ever goes bad again, the
+Nav2 configs describe a car-like fallback (`motion_model: "DiffDrive"`).
 
 ### Saving a Map
 
@@ -191,16 +251,23 @@ ros2 service call /slam_toolbox/save_map slam_toolbox/srv/SaveMap "{name: {data:
 
 To use a saved map for localization, copy the `.pgm`/`.yaml` pair into
 [`maps/`](ros2_ws/src/rover/maps), rebuild (`colcon build --symlink-install`),
-and point `mode:=nav` at it. Note the hardware launch currently hardcodes
-`maps/3rdfloor_office.yaml` as the static map
-([`hardware.launch.py`](ros2_ws/src/rover/launch/hardware/hardware.launch.py)) —
-update that path (or swap the file) to load a different map.
+and start with `mode:=nav map:=<full path to my_map.yaml>` (`./rover.sh nav` uses
+the default, `maps/3rdfloor_office.yaml`).
 
 > **Map directory:** [`maps/`](ros2_ws/src/rover/maps) holds many historical
 > captures; superseded ones live under `maps/outdated/`. The canonical static
 > map for `mode:=nav` is `3rdfloor_office.yaml`. Prefer descriptive, dated names
 > for new maps so the "current" one stays obvious.
 
+
+## Tests
+
+The maths, the UNO protocol, the tools' scoring and the configs' consistency have
+unit tests that need no robot:
+
+```bash
+cd ros2_ws/src/rover && python3 -m pytest test
+```
 
 ## Frontier explorer
 

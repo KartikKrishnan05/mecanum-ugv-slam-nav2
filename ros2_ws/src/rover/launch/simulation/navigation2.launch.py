@@ -33,6 +33,7 @@ from launch.conditions import IfCondition, UnlessCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+from nav2_common.launch import RewrittenYaml
 
 from launch import LaunchDescription
 
@@ -69,6 +70,14 @@ def generate_launch_description() -> LaunchDescription:
         default=os.path.join(pkg_rover, "config", param_file_name),
     )
 
+    # Every use_sim_time in the file set to ours: the hardware parameter files say
+    # False, and Nav2's bring-up does not override it for every node.
+    configured_params = RewrittenYaml(
+        source_file=param_dir,
+        param_rewrites={"use_sim_time": use_sim_time},
+        convert_types=True,
+    )
+
     # -----------------------------------------------------------------
     # Paths needed for the included Nav2 launch and the RViz configuration.
     # -----------------------------------------------------------------
@@ -103,6 +112,11 @@ def generate_launch_description() -> LaunchDescription:
                 description="SLAM Toolbox owns /map: skip AMCL and map_server.",
             ),
             DeclareLaunchArgument(
+                "rviz",
+                default_value="True",
+                description="Start RViz.",
+            ),
+            DeclareLaunchArgument(
                 "use_sim_time",
                 default_value="true",
                 description="If true, Nav2 nodes use simulation time.",
@@ -116,7 +130,7 @@ def generate_launch_description() -> LaunchDescription:
                 condition=IfCondition(LaunchConfiguration("slam")),
                 launch_arguments={
                     "use_sim_time": use_sim_time,
-                    "params_file": param_dir,
+                    "params_file": configured_params,
                     "autostart": "true",
                 }.items(),
             ),
@@ -129,7 +143,7 @@ def generate_launch_description() -> LaunchDescription:
                 launch_arguments={
                     "map": map_dir,
                     "use_sim_time": use_sim_time,
-                    "params_file": param_dir,
+                    "params_file": configured_params,
                 }.items(),
             ),
             # ---- Start RViz2 -----------------------------------------------
@@ -141,6 +155,7 @@ def generate_launch_description() -> LaunchDescription:
                 arguments=["-d", rviz_config_dir],
                 parameters=[{"use_sim_time": use_sim_time}],
                 output="screen",
+                condition=IfCondition(LaunchConfiguration("rviz")),
             ),
         ]
     )

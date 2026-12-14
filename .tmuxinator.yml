@@ -1,0 +1,44 @@
+# Robot stack in one tmux session, so it keeps running if SSH drops.
+# Start it with ./rover.sh (see that file); it passes `mode` and `teleop` below.
+#
+#   window "rover":  twist_mux | motor driver | hardware launch | teleop
+#   window "shell":  free shell for frontier_explorer, map saving, ros2 topic ...
+#
+# Ctrl-b d detaches (everything keeps running), ./rover.sh reattaches,
+# ./rover.sh stop sends Ctrl-C to every pane, then closes the session.
+
+<% mode   = @settings["mode"]   || "idle" %>
+<% teleop = @settings["teleop"] || "keyboard" %>
+
+name: rover
+root: <%= Dir.pwd %>
+
+pre_window: source /opt/ros/jazzy/setup.bash && source ros2_ws/install/setup.bash
+
+startup_window: rover
+startup_pane: 3
+
+windows:
+  - rover:
+      layout: tiled
+      panes:
+        - ros2 launch rover twist_mux.launch.py
+        - ros2 launch rover motor_driver.launch.py
+        - ros2 launch rover hardware.launch.py mode:=<%= mode %>
+<% if teleop == "keyboard" %>
+        # Run directly (not via teleop.launch.py, which opens an xterm): keys typed
+        # in this pane drive the robot. It stays silent when idle, so Nav2 can drive.
+        - ros2 run rover teleop_keyboard --ros-args --params-file ros2_ws/src/rover/config/teleop_config.yaml
+<% elsif teleop == "joystick" %>
+        - ros2 launch rover teleop.launch.py mode:=joystick
+<% else %>
+        - echo "No teleop (teleop=<%= teleop %>)"
+<% end %>
+  - shell:
+      panes:
+        - >-
+          clear; printf '%s\n' 'ros2 run rover frontier_explorer'
+          'ros2 topic pub --once /frontier_explorer/return_home std_msgs/msg/Empty {}'
+          'ros2 run nav2_map_server map_saver_cli -f ~/my_map --ros-args -p save_map_timeout:=20.0'
+          'ros2 run rover drive_test --ros-args -p odom_topic:=/odom_rf2o'
+          'ros2 run rover lidar_alignment'

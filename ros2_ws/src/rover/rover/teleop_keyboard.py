@@ -36,7 +36,7 @@ class KeyboardTeleop(Node):
         super().__init__("keyboard_teleop")
 
         self.declare_parameter("backward_limit", 0.4)
-        self.declare_parameter("forward_limit", 0.65)
+        self.declare_parameter("forward_limit", 0.5)
         self.declare_parameter("strafe_limit", 0.4)
         self.declare_parameter("rotate_limit", 1.0)
 

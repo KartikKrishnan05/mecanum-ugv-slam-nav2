@@ -1,7 +1,9 @@
 /**:
   ros__parameters:
-    # Top speeds at full stick / fully stepped-up keys (m/s, m/s, m/s, rad/s)
-    forward_limit: 0.65
+    # Top speeds at full stick / fully stepped-up keys (m/s, m/s, m/s, rad/s).
+    # The robot tops out near 0.55 m/s (max_wheel_speed 11.5 rad/s x 0.0485 m);
+    # the motor driver scales faster commands down, keeping their direction.
+    forward_limit: 0.5
     backward_limit: 0.4
     strafe_limit: 0.4
     rotate_limit: 1.0
